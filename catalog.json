@@ -1,0 +1,681 @@
+{
+  "cpu": [
+    {
+      "name": "AMD Ryzen 5 5600",
+      "price": 10899,
+      "source": "https://www.dns-shop.ru/product/6d7a8c58afebed20/processor-amd-ryzen-5-5600-oem/",
+      "socket": "AM4",
+      "w": 65,
+      "score": 57,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/processor-amd-ryzen-5-5600-am4-oem-100-000000927-1970792/",
+          "price": 10990,
+          "rating": 4.9,
+          "reviews": 278
+        }
+      }
+    },
+    {
+      "name": "AMD Ryzen 5 7500F",
+      "price": 12799,
+      "source": "https://www.dns-shop.ru/product/d4bde9994d11ed20/processor-amd-ryzen-5-7500f-oem/",
+      "socket": "AM5",
+      "w": 65,
+      "score": 76,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/processor-amd-ryzen-5-7500f-am5-oem-100-000000597-2005596/",
+          "price": 12990,
+          "rating": 4.9,
+          "reviews": 55
+        }
+      }
+    },
+    {
+      "name": "Intel Core i5-12400F",
+      "price": 13499,
+      "source": "https://www.dns-shop.ru/product/0a2114a7fcc9ed20/processor-intel-core-i5-12400f-oem/",
+      "socket": "LGA1700",
+      "w": 117,
+      "score": 59,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/processor-intel-core-i5-12400f-lga-1700-oem-cm8071504555318-srl4w-1862724/",
+          "price": 11990,
+          "rating": 5,
+          "reviews": 245
+        }
+      }
+    },
+    {
+      "name": "AMD Ryzen 7 7800X3D",
+      "price": 27999,
+      "source": "https://www.dns-shop.ru/product/3ecad0b7a46fed20/processor-amd-ryzen-7-7800x3d-oem/",
+      "socket": "AM5",
+      "w": 120,
+      "score": 100,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/processor-amd-ryzen-7-7800x3d-am5-oem-100-000000910-1982217/",
+          "price": 27990,
+          "rating": 4.9,
+          "reviews": 96
+        }
+      }
+    },
+    {
+      "name": "AMD Ryzen 5 5500",
+      "price": 8799,
+      "source": "https://www.dns-shop.ru/product/2779e1d6afeced20/processor-amd-ryzen-5-5500-oem/",
+      "socket": "AM4",
+      "w": 65,
+      "score": 46,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/processor-amd-ryzen-5-5500-am4-oem-100-000000457-1901493/",
+          "price": 9390,
+          "rating": 4.9,
+          "reviews": 191
+        }
+      }
+    },
+    {
+      "name": "Intel Core i5-14400F",
+      "price": 13899,
+      "source": "https://www.dns-shop.ru/product/7ab0ea13a2e9ed20/processor-intel-core-i5-14400f-oem/",
+      "socket": "LGA1700",
+      "w": 148,
+      "score": 69,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/processor-intel-core-i5-14400f-lga-1700-oem-cm8071505093011-srn3r-2004114/",
+          "price": 13990,
+          "rating": 4.9,
+          "reviews": 102
+        }
+      }
+    },
+    {
+      "name": "AMD Ryzen 5 9600X",
+      "price": 17499,
+      "source": "https://www.dns-shop.ru/product/89737ee324a6d9cb/processor-amd-ryzen-5-9600x-oem/",
+      "socket": "AM5",
+      "w": 65,
+      "score": 85,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/processor-amd-ryzen-5-9600x-am5-100-000001405-3-9ghz-amd-radeon-oem-2052992/",
+          "price": 17990,
+          "rating": 4.9,
+          "reviews": 17
+        }
+      }
+    }
+  ],
+  "board": [
+    {
+      "name": "GIGABYTE B550M DS3H R2",
+      "price": 8599,
+      "source": "https://www.dns-shop.ru/product/910774492584d0a4/materinskaa-plata-gigabyte-b550m-ds3h-r2/",
+      "socket": "AM4",
+      "ram": "DDR4",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/materinskaya-plata-gigabyte-b550m-ds3h-r2-soc-am4-amd-b550-4xddr4-matx-2089998/",
+          "price": 8220,
+          "rating": 4.9,
+          "reviews": 13
+        }
+      },
+      "m2": 2
+    },
+    {
+      "name": "GIGABYTE B650M K",
+      "price": 10999,
+      "source": "https://www.dns-shop.ru/product/c813e209196ced20/materinskaa-plata-gigabyte-b650m-k/",
+      "socket": "AM5",
+      "ram": "DDR5",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/materinskaya-plata-gigabyte-b650m-k-socketam5-amd-b650-4xddr5-matx-ac-1914011/",
+          "price": null,
+          "rating": 5,
+          "reviews": 2
+        }
+      },
+      "m2": 2
+    },
+    {
+      "name": "MSI PRO B760M-P DDR4",
+      "price": 8499,
+      "source": "https://www.dns-shop.ru/product/f56fc70e81d0ed20/materinskaa-plata-msi-pro-b760m-p-ddr4/",
+      "socket": "LGA1700",
+      "ram": "DDR4",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/materinskaya-plata-msi-pro-b760m-p-ddr4-lga-1700-intel-b760-matx-ret-1907541/",
+          "price": 9510,
+          "rating": 4.9,
+          "reviews": 11
+        }
+      },
+      "m2": 2
+    },
+    {
+      "name": "GIGABYTE B850 GAMING WF6",
+      "price": 14199,
+      "source": "https://www.dns-shop.ru/product/d9d2506a05fed21a/materinskaa-plata-gigabyte-b850-gaming-wf6/",
+      "socket": "AM5",
+      "ram": "DDR5",
+      "m2": 3
+    },
+    {
+      "name": "MSI PRO B650-S WIFI",
+      "price": 13999,
+      "source": "https://www.dns-shop.ru/product/7d98e5645604ed20/materinskaa-plata-msi-pro-b650-s-wifi/",
+      "socket": "AM5",
+      "ram": "DDR5",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/materinskaya-plata-msi-pro-b650-s-wifi-socketam5-amd-b650-4xddr5-atx-a-2020077/",
+          "price": null,
+          "rating": 4.8,
+          "reviews": 4
+        }
+      },
+      "m2": 2
+    },
+    {
+      "name": "ASRock B850 Riptide WiFi",
+      "price": 19999,
+      "source": "https://www.dns-shop.ru/product/34adcba6086bd21a/materinskaa-plata-asrock-b850-riptide-wifi/",
+      "socket": "AM5",
+      "ram": "DDR5",
+      "m2": 4
+    },
+    {
+      "name": "MSI X870E GAMING PLUS WIFI",
+      "price": 27499,
+      "source": "https://www.dns-shop.ru/product/ec052bf839e9d0a4/materinskaa-plata-msi-x870e-gaming-plus-wifi/",
+      "socket": "AM5",
+      "ram": "DDR5",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/materinskaya-plata-msi-x870e-gaming-plus-wifi-socketam5-amd-x870-atx-a-2111918/",
+          "price": 26300,
+          "rating": 5,
+          "reviews": 1
+        }
+      },
+      "m2": 3
+    },
+    {
+      "name": "GIGABYTE A520M K V2",
+      "price": 5299,
+      "source": "https://www.dns-shop.ru/product/e21ad95a9626ed20/materinskaa-plata-gigabyte-a520m-k-v2/",
+      "socket": "AM4",
+      "ram": "DDR4",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/materinskaya-plata-gigabyte-a520m-k-v2-socketam4-amd-a520-matx-ret-1901201/",
+          "price": 4670,
+          "rating": 4.8,
+          "reviews": 34
+        },
+        "М.Видео": {
+          "price": 7858,
+          "rating": 5,
+          "reviews": 26,
+          "url": "https://www.mvideo.ru/products/400630422"
+        }
+      },
+      "m2": 1
+    },
+    {
+      "name": "Gigabyte B760 GAMING X D4 GEN5",
+      "price": 13999,
+      "source": "https://www.dns-shop.ru/product/235f8bc15682d21a/materinskaa-plata-gigabyte-b760-gaming-x-d4-gen5/",
+      "socket": "LGA1700",
+      "ram": "DDR4",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/materinskaya-plata-gigabyte-b760-gaming-x-d4-gen5-soc-1700-intel-b760-2121241/",
+          "price": null,
+          "rating": 5,
+          "reviews": 61
+        }
+      },
+      "m2": 3
+    },
+    {
+      "name": "MSI B760 GAMING PLUS WIFI",
+      "price": 9999,
+      "source": "https://www.dns-shop.ru/product/b53ec787e255ed20/materinskaa-plata-msi-b760-gaming-plus-wifi/",
+      "socket": "LGA1700",
+      "ram": "DDR5",
+      "m2": 2
+    },
+    {
+      "name": "ASUS TUF GAMING B850M-PLUS",
+      "price": 19499,
+      "source": "https://www.dns-shop.ru/product/beb853f725c79944/materinskaa-plata-asus-tuf-gaming-b850m-plus/",
+      "socket": "AM5",
+      "ram": "DDR5",
+      "m2": 3
+    }
+  ],
+  "ram": [
+    {
+      "name": "ADATA XPG GAMMIX D35 16 ГБ · 3200",
+      "price": 14599,
+      "source": "https://www.dns-shop.ru/product/721584e3162ded20/operativnaa-pamat-ddr4-udimm-adata-xpg-gammix-d35-ax4u32008g16a-dtbkd35-16-gb/",
+      "ram": "DDR4",
+      "gb": 16
+    },
+    {
+      "name": "G.Skill Aegis 32 ГБ · 3200",
+      "price": 24699,
+      "source": "https://www.dns-shop.ru/product/90af6f65c774ed20/operativnaa-pamat-gskill-aegis-f4-3200c16d-32gis-32-gb/",
+      "ram": "DDR4",
+      "gb": 32
+    },
+    {
+      "name": "ADATA XPG Lancer Blade 32 ГБ · 5600",
+      "price": 51999,
+      "source": "https://www.dns-shop.ru/product/66c8c7c94231ed20/operativnaa-pamat-ddr5-udimm-adata-xpg-lancer-blade-ax5u5600c4616g-dtlabbk-32-gb/",
+      "ram": "DDR5",
+      "gb": 32
+    },
+    {
+      "name": "Kingston FURY Beast Black 8 ГБ · 3200",
+      "price": 9499,
+      "source": "https://www.dns-shop.ru/product/3c658e92f990ed20/operativnaa-pamat-ddr4-udimm-kingston-fury-beast-black-kf432c16bb8-8-gb/",
+      "ram": "DDR4",
+      "gb": 8,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/operativnaya-pamyat-kingston-fury-beast-black-kf432c16bb-8-ddr4-1x-8gb-1560197/",
+          "price": 9990,
+          "rating": 5,
+          "reviews": 81
+        }
+      }
+    },
+    {
+      "name": "ADATA XPG Lancer Blade 32 ГБ · 6000",
+      "price": 60499,
+      "source": "https://www.dns-shop.ru/product/bee7ed0131b5ed20/operativnaa-pamat-ddr5-udimm-adata-xpg-lancer-blade-ax5u6000c3016g-dtlabbk-32-gb/",
+      "ram": "DDR5",
+      "gb": 32
+    },
+    {
+      "name": "Kingston FURY Beast Black 16 ГБ · 3200",
+      "price": 18999,
+      "source": "https://www.dns-shop.ru/product/bb6fb3a7fad5ed20/operativnaa-pamat-ddr4-udimm-kingston-fury-beast-black-kf432c16bbk216-16-gb/",
+      "ram": "DDR4",
+      "gb": 16
+    },
+    {
+      "name": "Netac Basic 8 ГБ · 3200",
+      "price": 6099,
+      "source": "https://www.dns-shop.ru/product/1767f977960f2ff4/operativnaa-pamat-ddr4-udimm-netac-basic-ntbsd4p32sp-08-8-gb/",
+      "ram": "DDR4",
+      "gb": 8
+    },
+    {
+      "name": "ADATA XPG Lancer Blade RGB 32 ГБ · 6000",
+      "price": 61299,
+      "source": "https://www.dns-shop.ru/product/afbf47af3f81d9cb/operativnaa-pamat-ddr5-udimm-adata-xpg-lancer-blade-rgb-ax5u6000c3616g-dtlabrbk-32-gb/",
+      "ram": "DDR5",
+      "gb": 32
+    }
+  ],
+  "gpu": [
+    {
+      "name": "MSI GeForce RTX 5060 VENTUS 2X OC",
+      "price": 70999,
+      "source": "https://www.dns-shop.ru/product/1ae78cdd169ed9cb/videokarta-msi-geforce-rtx-5060-ventus-2x-oc-rtx-5060-8g-ventus-2x-oc/",
+      "w": 145,
+      "score": 47,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/videokarta-msi-pci-e-5-0-rtx-5060-8g-ventus-2x-oc-nv-rtx5060-8gb-256bi-2097884/",
+          "price": null,
+          "rating": 4.4,
+          "reviews": 5
+        }
+      }
+    },
+    {
+      "name": "Palit GeForce RTX 5060 Ti Dual",
+      "price": 75999,
+      "source": "https://www.dns-shop.ru/product/98cba08705f4d9cb/videokarta-palit-geforce-rtx-5060-ti-dual-ne7506t019p1-gb2062d/",
+      "w": 180,
+      "score": 56
+    },
+    {
+      "name": "Palit GeForce RTX 5080 GamingPro V1",
+      "price": 124999,
+      "source": "https://www.dns-shop.ru/product/b9e214922afad9cb/videokarta-palit-geforce-rtx-5080-gamingpro-v1-ne75080019t2-gb2031y/",
+      "w": 360,
+      "score": 100
+    },
+    {
+      "name": "Palit GeForce RTX 5070 Infinity 3",
+      "price": 144999,
+      "source": "https://www.dns-shop.ru/product/b58aaa7e00a9d582/videokarta-palit-geforce-rtx-5070-infinity-3-ne75070019k9-gb2050s/",
+      "w": 250,
+      "score": 72,
+      "offers": {
+        "М.Видео": {
+          "price": 110999,
+          "url": "https://www.mvideo.ru/products/400535385/specification"
+        }
+      }
+    },
+    {
+      "name": "Acer AMD Radeon RX 9070 Predator BiFrost OC",
+      "price": 64999,
+      "source": "https://www.dns-shop.ru/product/b55849207ef3d582/videokarta-acer-amd-radeon-rx-9070-predator-bifrost-oc-dpz4gwwp01/",
+      "w": 220,
+      "score": 75
+    },
+    {
+      "name": "GIGABYTE GeForce RTX 5070 WINDFORCE OC SFF",
+      "price": 149999,
+      "source": "https://www.dns-shop.ru/product/3e9973b9d4b9d582/videokarta-gigabyte-geforce-rtx-5070-windforce-oc-sff-gv-n5070wf3oc-12gd/",
+      "w": 250,
+      "score": 72,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/videokarta-gigabyte-pci-e-gv-n5070wf3oc-12gd-1-0-nv-rtx5070-12gb-192bi-2086893/",
+          "price": 129790,
+          "rating": 5,
+          "reviews": 22
+        }
+      }
+    },
+    {
+      "name": "Palit GeForce RTX 5070 GamingPro",
+      "price": 154999,
+      "source": "https://www.dns-shop.ru/product/db789f5be780d582/videokarta-palit-geforce-rtx-5070-gamingpro-ne75070019k9-gb2050a/",
+      "w": 250,
+      "score": 72
+    },
+    {
+      "name": "GIGABYTE RTX 3050 WINDFORCE V2 OC 6 ГБ",
+      "price": 33999,
+      "source": "https://www.dns-shop.ru/product/377909ebf813d582/videokarta-gigabyte-geforce-rtx-3050-windforce-v2-oc-gv-n3050wf2ocv2-6gd/",
+      "w": 70,
+      "score": 20,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/videokarta-gigabyte-pci-e-4-0-gv-n3050wf2ocv2-6gd-nv-rtx3050-6gb-96bit-2074620/",
+          "price": 31070,
+          "rating": 4.8,
+          "reviews": 12
+        }
+      }
+    }
+  ],
+  "ssd": [
+    {
+      "name": "512 ГБ 2.5\" SATA ADATA SU650",
+      "price": 6299,
+      "source": "https://www.dns-shop.ru/product/df4c99bd433f1b80/512-gb-25-sata-nakopitel-adata-su650-asu650ss-512gt-r/",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/ssd-nakopitel-a-data-ultimate-su650-asu650ss-512gt-r-512gb-2-5-sata-ii-1840521/",
+          "price": 6290,
+          "rating": 4.7,
+          "reviews": 495
+        }
+      },
+      "bus": "SATA"
+    },
+    {
+      "name": "1000 ГБ M.2 NVMe ADATA XPG GAMMIX S60",
+      "price": 14899,
+      "source": "https://www.dns-shop.ru/product/c154b28dd058ed20/1000-gb-m2-nvme-nakopitel-adata-xpg-gammix-s60-agammixs60-1t-cs/",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/nakopitel-ssd-a-data-pcie-4-0-x4-1tb-agammixs60-1t-cs-xpg-gammix-s60-m-2045163/",
+          "price": 15990,
+          "rating": 4.7,
+          "reviews": 15
+        }
+      },
+      "bus": "M.2"
+    },
+    {
+      "name": "2000 ГБ M.2 NVMe Kingston NV3",
+      "price": 22299,
+      "source": "https://www.dns-shop.ru/product/8287693f90dad582/2000-gb-m2-nvme-nakopitel-kingston-nv3-snv3s2000g/",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/nakopitel-ssd-kingston-pcie-4-0-x4-2tb-snv3s-2000g-nv3-m-2-2280-2054928/",
+          "price": 27990,
+          "rating": 4.9,
+          "reviews": 234
+        }
+      },
+      "bus": "M.2"
+    },
+    {
+      "name": "1024 ГБ M.2 NVMe Kingston KC3000",
+      "price": 24199,
+      "source": "https://www.dns-shop.ru/product/d843b8c700d5ed20/1024-gb-m2-nvme-nakopitel-kingston-kc3000-skc3000s1024g/",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/ssd-nakopitel-kingston-kc3000-skc3000s-1024g-1tb-m-2-2280-pcie-4-0-x4-1626492/",
+          "price": null,
+          "rating": 5,
+          "reviews": 81
+        }
+      },
+      "bus": "M.2"
+    },
+    {
+      "name": "1000 ГБ M.2 NVMe ADATA LEGEND 900 PRO",
+      "price": 17899,
+      "source": "https://www.dns-shop.ru/product/08696e4641ced9cb/1000-gb-m2-nvme-nakopitel-adata-legend-900-pro-sleg-900p-1tcs/",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/nakopitel-ssd-a-data-pcie-4-0-x4-1tb-sleg-900p-1tcs-legend-900-pro-m-2-2101465/",
+          "price": 17990,
+          "rating": 5,
+          "reviews": 8
+        }
+      },
+      "bus": "M.2"
+    },
+    {
+      "name": "1000 ГБ M.2 NVMe Apacer AS2280Q4X",
+      "price": 15499,
+      "source": "https://www.dns-shop.ru/product/cad51dda4ca6d582/1000-gb-m2-nvme-nakopitel-apacer-as2280q4x-ap1tbas2280q4x-1/",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/nakopitel-ssd-apacer-pcie-4-0-x4-1tb-ap1tbas2280q4x-1-as2280q4-m-2-228-2032959/",
+          "price": 18220,
+          "rating": null,
+          "reviews": null
+        }
+      },
+      "bus": "M.2"
+    },
+    {
+      "name": "512 ГБ 2.5\" SATA Apacer AS350 PANTHER",
+      "price": 7099,
+      "source": "https://www.dns-shop.ru/product/a38a88c6fd28d9cb/512-gb-25-sata-nakopitel-apacer-as350-panther-ap512gas350-1/",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/ssd-nakopitel-apacer-as350-panther-512gb-2-5-sata-iii-sata-rtl-ap512ga-2000548/",
+          "price": 6740,
+          "rating": 5,
+          "reviews": 4
+        }
+      },
+      "bus": "SATA"
+    },
+    {
+      "name": "1000 ГБ M.2 NVMe Kingston NV3",
+      "price": 14999,
+      "source": "https://www.dns-shop.ru/product/fe0d78e690d9d582/1000-gb-m2-nvme-nakopitel-kingston-nv3-snv3s1000g/",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/nakopitel-ssd-kingston-pcie-4-0-x4-1tb-snv3s-1000g-nv3-m-2-2280-2054925/",
+          "price": 15990,
+          "rating": 4.9,
+          "reviews": 234
+        }
+      },
+      "bus": "M.2"
+    },
+    {
+      "name": "512 ГБ M.2 NVMe ADATA LEGEND 900",
+      "price": 9999,
+      "source": "https://www.dns-shop.ru/product/41ea775f277ced20/512-gb-m2-nvme-nakopitel-adata-legend-900-sleg-900-512gcs/",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/ssd-nakopitel-a-data-legend-900-sleg-900-512gcs-512gb-m-2-2280-pcie-4-1988136/",
+          "price": 10990,
+          "rating": 4.8,
+          "reviews": 53
+        }
+      },
+      "bus": "M.2"
+    },
+    {
+      "name": "1000 ГБ M.2 NVMe ADATA LEGEND 960",
+      "price": 18499,
+      "source": "https://www.dns-shop.ru/product/6351062f439ced20/1000-gb-m2-nvme-nakopitel-adata-legend-960-aleg-960-1tcs/",
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/ssd-nakopitel-a-data-legend-960-aleg-960-1tcs-1tb-m-2-2280-pcie-4-0-x4-1883508/",
+          "price": null,
+          "rating": 4.8,
+          "reviews": 38
+        }
+      },
+      "bus": "M.2"
+    },
+    {
+      "name": "1 ТБ Seagate BarraCuda ST1000DM014",
+      "type": "HDD",
+      "price": 14990,
+      "offers": {
+        "Ситилинк": {
+          "price": 14990,
+          "rating": 5,
+          "reviews": 10,
+          "url": "https://www.citilink.ru/product/zhestkii-disk-seagate-barracuda-st1000dm014-1tb-hdd-sata-iii-3-5-1998916/"
+        }
+      },
+      "bus": "SATA",
+      "source": "https://www.dns-shop.ru/product/e5c434b640b2ed20/1-tb-zestkij-disk-seagate-barracuda-st1000dm014/"
+    },
+    {
+      "name": "2 ТБ Seagate BarraCuda ST2000DM008",
+      "type": "HDD",
+      "price": 14990,
+      "offers": {
+        "Ситилинк": {
+          "price": 14990,
+          "rating": 4.5,
+          "reviews": 74,
+          "url": "https://www.citilink.ru/product/zhestkii-disk-seagate-barracuda-st2000dm008-2tb-hdd-sata-iii-3-5-1187869/"
+        }
+      },
+      "bus": "SATA",
+      "source": "https://www.dns-shop.ru/product/7aec9755895d3330/2-tb-zestkij-disk-seagate-barracuda-st2000dm008/"
+    },
+    {
+      "name": "2 ТБ Seagate BarraCuda ST2000DM005",
+      "type": "HDD",
+      "price": 15990,
+      "offers": {
+        "Ситилинк": {
+          "price": 15990,
+          "rating": 4.5,
+          "reviews": 13,
+          "url": "https://www.citilink.ru/product/zhestkii-disk-seagate-barracuda-st2000dm005-2tb-hdd-sata-iii-3-5-1878709/"
+        }
+      },
+      "bus": "SATA",
+      "source": "https://www.dns-shop.ru/product/ceda4f734d19ed20/2-tb-zestkij-disk-seagate-barracuda-st2000dm005/"
+    }
+  ],
+  "psu": [
+    {
+      "name": "DEEPCOOL PF500",
+      "price": 3499,
+      "source": "https://www.dns-shop.ru/product/fa588d8cfa5bd763/blok-pitania-deepcool-pf500-r-pf500d-ha0b-eu-cernyj/",
+      "power": 500,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/blok-pitaniya-deepcool-atx-500w-pf500-v2-80-plus-white-20-4pin-apfc-12-2053094/",
+          "price": null,
+          "rating": 4.8,
+          "reviews": 308
+        }
+      }
+    },
+    {
+      "name": "Cougar GST 650W",
+      "price": 6299,
+      "source": "https://www.dns-shop.ru/product/566d6a4bed8bd21a/blok-pitania-cougar-gst-650w-gms650-cernyj/",
+      "power": 650
+    },
+    {
+      "name": "Cougar GST 750W",
+      "price": 7199,
+      "source": "https://www.dns-shop.ru/product/5b1ba468ed8bd21a/blok-pitania-cougar-gst-750w-gms750-cernyj/",
+      "power": 750
+    },
+    {
+      "name": "1STPLAYER NGDP Gold 850W",
+      "price": 9199,
+      "source": "https://www.dns-shop.ru/product/281b8e5b8675787a/blok-pitania-1stplayer-ngdp-gold-850w-ha-850ba4-cernyj/",
+      "power": 850
+    },
+    {
+      "name": "DEEPCOOL GamerStorm PQ1000G",
+      "price": 10299,
+      "source": "https://www.dns-shop.ru/product/5f80250b5d45d9cb/blok-pitania-deepcool-gamerstorm-pq1000g-r-pqa00g-fd0b-wgeu-v1-cernyj/",
+      "power": 1000
+    },
+    {
+      "name": "Cougar Atlas 650",
+      "price": 4099,
+      "source": "https://www.dns-shop.ru/product/384c84601dd4ed20/blok-pitania-cougar-atlas-650-cgr-ba-650-cernyj/",
+      "power": 650
+    },
+    {
+      "name": "Cougar GEC 750",
+      "price": 5599,
+      "source": "https://www.dns-shop.ru/product/d09be119f4d1c823/blok-pitania-cougar-gec-750-31gc0750001p-cernyj/",
+      "power": 750
+    },
+    {
+      "name": "DEEPCOOL PF650",
+      "price": 4199,
+      "source": "https://www.dns-shop.ru/product/759476c1fa5ed763/blok-pitania-deepcool-pf650-r-pf650d-ha0b-eu-cernyj/",
+      "power": 650,
+      "offers": {
+        "Ситилинк": {
+          "url": "https://www.citilink.ru/product/blok-pitaniya-deepcool-atx-650w-pf650-80-white-20-4pin-apfc-120mm-fan-2091601/",
+          "price": 3980,
+          "rating": 4.8,
+          "reviews": 308
+        }
+      }
+    },
+    {
+      "name": "Ocypus Iota P850",
+      "price": 9099,
+      "source": "https://www.dns-shop.ru/product/3b4e4a00edb9d582/blok-pitania-ocypus-iota-p850-iota-p850-g1ffbk024x-eu-cernyj/",
+      "power": 850
+    }
+  ]
+}

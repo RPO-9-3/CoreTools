@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreTools — Конфигуратор ПК</title>
+<link id="favicon" rel="icon" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<dialog>
+<button id="close" aria-label="Закрыть">×</button>
+<div id="modal"></div>
+</dialog>
+<header>
+<div>
+<b class="brand">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+<path fill="currentColor" fill-rule="evenodd" d="M16 0H48Q64 0 64 16V48Q64 64 48 64H16Q0 64 0 48V16Q0 0 16 0ZM19 12H54V22H24L19 27V38L24 43H54V53H19L8 42V23ZM26 27H55V35H45V40H36V35H26Z"/>
+</svg>CoreTools</b>
+<button id="profile" title="Вход или регистрация" aria-label="Вход или регистрация" aria-haspopup="dialog">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+<circle cx="12" cy="7.5" r="4"/>
+<path d="M4 21v-1a8 6 0 0 1 16 0v1"/>
+</svg></button>
+<button id="main" class="active">Конфигуратор</button>
+<button id="list">Мои сборки</button>
+<button id="compare">Сравнение</button>
+<button id="theme"></button>
+</div>
+</header>
+<main>
+<section id="editor">
+<h1>Соберите свой ПК</h1>
+<p>56 моделей · 6 категорий · DNS и Ситилинк · 2026</p>
+<h3>Готовые сборки</h3>
+<div id="presets">
+<button>Старт<small>Учёба, работа и лёгкие игры</small></button>
+<button>Баланс<small>Работа и современные игры</small></button>
+<button>Максимум<small>Требовательные игры и монтаж видео</small></button>
+</div>
+<div class="filters">
+<label>
+<input id="compatible" disabled type="checkbox"> Только совместимые</label>
+<small id="filterHint" role="status"></small>
+</div>
+<div class="layout">
+<article id="parts">
+</article>
+<aside>
+<div class="top">СТОИМОСТЬ СБОРКИ<svg viewBox="0 0 90 90" width="85" fill="none" color="#BFD8E3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-label="Системный блок">
+<path d="M13 16 48 5 77 10 77 68 42 85 13 78Z M13 16 42 21 77 10 M42 21V85" fill="#bfd8e3" fill-opacity=".08"/>
+<defs>
+<g id="rotor">
+<circle r="8"/>
+<path fill="currentColor" stroke="none" transform="rotate(0)" d="M0 -2Q-4 -5 0 -6.5Q3 -7 4 -5Q1 -4 1 -2Z"/>
+<path fill="currentColor" stroke="none" transform="rotate(72)" d="M0 -2Q-4 -5 0 -6.5Q3 -7 4 -5Q1 -4 1 -2Z"/>
+<path fill="currentColor" stroke="none" transform="rotate(144)" d="M0 -2Q-4 -5 0 -6.5Q3 -7 4 -5Q1 -4 1 -2Z"/>
+<path fill="currentColor" stroke="none" transform="rotate(216)" d="M0 -2Q-4 -5 0 -6.5Q3 -7 4 -5Q1 -4 1 -2Z"/>
+<path fill="currentColor" stroke="none" transform="rotate(288)" d="M0 -2Q-4 -5 0 -6.5Q3 -7 4 -5Q1 -4 1 -2Z"/>
+<circle r="1" fill="currentColor"/>
+</g>
+</defs>
+<g transform="translate(27.5 31) skewY(10)">
+<g class="fan">
+<use href="#rotor"/>
+</g>
+</g>
+<g transform="translate(27.5 50) skewY(10)">
+<g class="fan">
+<use href="#rotor"/>
+</g>
+</g>
+<g transform="translate(27.5 69) skewY(10)">
+<g class="fan">
+<use href="#rotor"/>
+</g>
+</g>
+</svg>
+<strong id="total">…</strong>
+<small>Цены каталога</small></div>
+<div class="body">
+<div id="status" role="status"></div>
+<p>Потребление <b id="load">
+</b></p>
+<p class="psuLine">Блок питания от <b id="minimum">
+</b>
+<span id="powerBar" role="meter" aria-label="Нагрузка на блок питания" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+</span></p>
+<button id="perf">▥ &nbsp; Производительность ↗</button>
+<details>
+<summary>Как мы считаем?</summary>К мощности CPU и GPU добавляем 80 Вт на остальные детали с первым диском, ещё 5 Вт за второй SSD или 10 Вт за второй HDD и запас 25%. Округляем вверх до 50 Вт. Проверяем количество слотов M.2, сокет, тип памяти и мощность БП. Габариты, разъёмы и BIOS нужно проверить отдельно.</details>
+<label class="budget">Бюджет, ₽<input type="number" min="1" id="budget" placeholder="Без ограничения">
+</label>
+<small id="balance"></small>
+<form novalidate>
+<input aria-label="Название сборки" required maxlength="36" placeholder="Название сборки">
+<button disabled>Сохранить сборку</button>
+</form>
+<button id="cancelEdit" hidden>Сохранить под новым именем</button>
+<small id="msg" role="status"></small>
+</div>
+</aside></div>
+</section>
+<section hidden id="saved">
+<h1>Мои сборки</h1>
+<p>Откройте сборку для редактирования или создайте копию.</p>
+<article>
+</article>
+</section>
+<section hidden id="duel">
+<h1>Сравнение сборок</h1>
+<p>Сопоставьте свой вариант с готовыми примерами или сохранёнными сборками.</p>
+<article id="versus">
+</article>
+</section>
+</main>
+<dialog id="account" aria-labelledby="accountTitle">
+<button class="dismiss" aria-label="Закрыть">×</button>
+<h2 id="accountTitle">Профиль</h2>
+<p id="reason"></p>
+<form id="credentials">
+<label>Логин<input name="login" autocomplete="username" required minlength="3" maxlength="30" placeholder="От 3 символов">
+</label>
+<label>Пароль<input name="password" type="password" required minlength="8" maxlength="128" placeholder="От 8 символов" autocomplete="current-password">
+</label>
+<button>Войти</button>
+</form>
+<button id="switchAuth"></button>
+<button id="logout">Выйти из профиля</button>
+<div role="alert" id="authError"></div>
+</dialog>
+<dialog id="manage" aria-labelledby="manageTitle">
+<h2 id="manageTitle"></h2>
+<p id="manageHint"></p>
+<form>
+<input id="newName" maxlength="36" aria-label="Название">
+<button id="confirmAction"></button>
+</form>
+<button id="cancelAction">Отмена</button>
+<div id="manageError" role="alert"></div>
+</dialog>
+<script type="module" src="/js/app.js"></script>
+</html>
+
+
+
+
+
+
