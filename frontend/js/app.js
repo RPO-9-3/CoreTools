@@ -5,7 +5,7 @@ import {setupAccount} from './auth.js'
 import {setupBuilds} from './builds.js'
 import {setupComparison} from './comparison.js'
 import {openStores} from './stores.js'
-const labels={cpu:'Процессор',board:'Материнская плата',ram:'Оперативная память',gpu:'Видеокарта',ssd:'Накопитель',psu:'Блок питания'}
+const labels={cpu:'Процессор',cooler:'Охлаждение ЦП',board:'Материнская плата',ram:'Оперативная память',gpu:'Видеокарта',ssd:'Накопитель',psu:'Блок питания'}
 let catalog, revision=0
 const ids=()=>Object.fromEntries(keys.filter(k=>k!=='drive2'||!$('#drive2').closest('.row').hidden).map(k=>[k,+$('#'+k).value]))
 function toggleDrive(enabled){
@@ -94,6 +94,11 @@ async function init(){
     source.onclick=()=>openStores(catalog[key][$('#'+key).value])
     row.append(source)
     $('#parts').append(row)
+    if(key==='cooler'){
+      const note=document.createElement('small')
+      note.id='coolingInfo'
+      row.querySelector('label').append(note)
+    }
     if(key==='drive2'){
       const bar=document.createElement('div')
       bar.className='driveBar'
@@ -112,13 +117,14 @@ async function init(){
       }
     }
     catalog[key].forEach((p,i)=>{
-      const spec=[p.socket,p.ram,(p.power||p.w)?(p.power||p.w)+' Вт':''].filter(Boolean)
-      const prefix=key==='board'?(p.m2?p.m2+'× M.2':'Без M.2')+' · ':''
+      const spec=key==='cooler'?[]:[p.socket,p.ram,(p.power||p.w)?(p.power||p.w)+' Вт':''].filter(Boolean)
+      const prefix=key==='cooler'&&p.capacity?(p.radiator?'СЖО '+p.radiator+' мм':'Кулер')+' · ':key==='board'?(p.m2?p.m2+'× M.2':'Без M.2')+' · ':''
       const option=new Option(prefix+[catalog[key]===catalog.ssd?driveName(p):p.name,...spec].join(' · '),i)
       $('#'+key).add(option)
     })
   }
   
+  restore(presets[1].parts)
   $('#parts').onchange=refresh
   refresh()
 }
@@ -130,14 +136,22 @@ function show(list){
 }
 $('#main').onclick=()=>show(false)
 const keys=Object.keys(labels).flatMap(k=>k==='ssd'?[k,'drive2']:[k])
-const presets=[[4,7,0,7,0,0],[0,0,0,0,0,0],[3,5,4,2,2,3]].map((values,i)=>({
+const presets=[[4,1,7,0,7,0,0],[0,2,0,0,0,0,0],[3,4,5,4,2,2,3]].map((values,i)=>({
  name:['Старт','Баланс','Максимум'][i],parts:Object.fromEntries(Object.keys(labels).map((k,j)=>[k,values[j]]))}))
 function updateRow(k,i){
   const item=catalog[k][i], price=$('#price-'+k)
   if(price.dataset.index===String(i))return
   const previous=price.dataset.index
   price.dataset.index=i
-  price.textContent=money(item.price)
+  price.textContent=(item.estimated?'≈ ':'')+money(item.price)
+  if(k==='cooler'){
+    const row=price.closest('.row')
+    row.querySelector('.icon').innerHTML=partIcon(item.radiator?'liquid':'cooler')
+    price.nextElementSibling.hidden=!item.capacity
+    setText($('#coolingInfo'),item.capacity
+      ? 'Отвод тепла до '+item.capacity+' Вт · Потребление ≈ '+item.w+' Вт'
+      : 'Проверьте крепление и теплоотвод своего кулера')
+  }
 
   price.nextElementSibling.setAttribute('aria-label',price.nextElementSibling.textContent+' '+item.name)
   const select=$('#'+k)

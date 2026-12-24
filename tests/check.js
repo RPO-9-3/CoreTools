@@ -25,7 +25,11 @@ async function run(){
   assert.deepEqual((await check({...base,board:7,drive2:10})).errors,[])
   assert.match((await check({...base,board:7,ssd:1,drive2:2})).errors[0],/только 1/)
   assert.deepEqual((await check({...base,ssd:1,drive2:2})).errors,[])
-  console.log('Пройдено 15 проверок')
+  await check({...base,cooler:5},400)
+  assert.deepEqual(await check({...base,cooler:2}),{total:117584,load:293,minimum:400,errors:[]})
+  assert.deepEqual(await check({...base,cooler:3}),{total:121184,load:300,minimum:400,errors:[]})
+  assert.match((await check({...base,cpu:3,cooler:1})).errors.join(' '),/Охлаждение/)
+  console.log('Пройдено 19 проверок')
 }
 run().catch(error=>{console.error(error);process.exitCode=1})
 

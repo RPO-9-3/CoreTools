@@ -677,5 +677,46 @@
       "source": "https://www.dns-shop.ru/product/3b4e4a00edb9d582/blok-pitania-ocypus-iota-p850-iota-p850-g1ffbk024x-eu-cernyj/",
       "power": 850
     }
+  ],
+  "cooler": [
+    {
+      "name": "Своё охлаждение",
+      "price": 0,
+      "w": 0
+    },
+    {
+      "name": "DeepCool AG200",
+      "price": 1390,
+      "capacity": 100,
+      "w": 2,
+      "source": "https://www.dns-shop.ru/product/403ba4c51d22ed20/kuler-dla-processora-deepcool-ag200-r-ag200-bknnmn-g-cernyj/",
+      "estimated": true
+    },
+    {
+      "name": "DeepCool AK400",
+      "price": 2690,
+      "capacity": 220,
+      "w": 3,
+      "source": "https://www.dns-shop.ru/product/ef120e526912ed20/kuler-dla-processora-deepcool-ak400-r-ak400-bknnmn-g-1-cernyj/",
+      "estimated": true
+    },
+    {
+      "name": "DeepCool LE520",
+      "price": 6290,
+      "capacity": 220,
+      "w": 10,
+      "source": "https://www.dns-shop.ru/product/79e0c1e2e3f8ed20/sistema-ohlazdenia-deepcool-le520-cernaa/",
+      "radiator": 240,
+      "estimated": true
+    },
+    {
+      "name": "DeepCool LE720",
+      "price": 8490,
+      "capacity": 250,
+      "w": 14,
+      "source": "https://www.dns-shop.ru/product/fd669044e3f7ed20/sistema-ohlazdenia-deepcool-le720-cernaa/",
+      "radiator": 360,
+      "estimated": true
+    }
   ]
 }

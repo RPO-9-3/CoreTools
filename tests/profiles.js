@@ -8,7 +8,7 @@ const schema='coretest_'+require('node:crypto').randomBytes(8).toString('hex')
 const admin=new Client(process.env.DATABASE_URL||require('../data/connection.json'))
 const url='http://127.0.0.1:8782/api/'
 let srv,cookie='',count=0
-const parts={cpu:0,board:0,ram:0,gpu:0,ssd:0,psu:0}
+const parts={cpu:0,board:0,ram:0,gpu:0,ssd:0,psu:0,cooler:2}
 async function start(){
   srv=spawn(process.execPath,['server.js'],{cwd,env:{...process.env,CORE_TEST_SCHEMA:schema,CORE_PORT:'8782'},stdio:['ignore','pipe','inherit']})
   await once(srv.stdout,'data')
@@ -48,7 +48,7 @@ async function run(){
   await request('register',409,a)
   pass('Регистрация и повтор логина')
   const first=await request('builds',201,{name:'ПК',parts,total:1})
-  assert.equal(first.total,114894)
+  assert.equal(first.total,117584)
   await request('builds',409,{name:'ПК',parts})
   pass('Расчёт цены на сервере и запрет дубликата')
   const route='builds/'+first.id
@@ -56,8 +56,9 @@ async function run(){
   pass('Несовместимые изменения отклонены')
   await request(route,200,{name:'Новый',parts:{...parts,drive2:10}},'PUT')
   const [changed]=await request('builds',200)
+  assert.equal(changed.parts.cooler,2)
   assert.equal(changed.name,'Новый')
-  assert.equal(changed.total,129884)
+  assert.equal(changed.total,132574)
   pass('Изменение названия и состава')
   const copy=await request('builds',201,{name:'Копия',parts:changed.parts})
   assert.notEqual(copy.id,first.id)

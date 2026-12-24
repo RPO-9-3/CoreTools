@@ -55,7 +55,7 @@ export function setupComparison({catalog,keys,labels,ids,presets,sum,checkParts,
         line('Игровой индекс',rating(a)[0]+' / 100',rating(b)[0]+' / 100')
         for(const k of keys){
           if(k==='drive2'&&a[k]==null&&b[k]==null)continue
-          const detail=i=>{if(i==null)return 'Нет';const p=catalog[k][i];return [catalog[k]===catalog.ssd?driveName(p):p.name,p.ram,p.power&&p.power+' Вт',money(p.price)].filter(Boolean).join(' · ')}
+          const detail=i=>{if(i==null)return k==='cooler'?'Своё охлаждение':'Нет';const p=catalog[k][i];return [catalog[k]===catalog.ssd?driveName(p):p.name,p.radiator&&p.radiator+' мм',p.capacity&&'до '+p.capacity+' Вт',p.ram,p.power&&p.power+' Вт',money(p.price)].filter(Boolean).join(' · ')}
           line(labels[k]||"Второй накопитель",detail(a[k]),detail(b[k]))
         }
         try{

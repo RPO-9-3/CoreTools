@@ -14,6 +14,8 @@ app.Run("http://127.0.0.1:8766");
 
 IResult Check(Dictionary<string,int> ids, bool options)
 {
+    // Сборки до добавления охлаждения используют собственный кулер.
+    ids.TryAdd("cooler", 0);
     var parts = new Dictionary<string, Part>();
     bool extra = ids.TryGetValue("drive2", out int second);
     if (ids.Count != catalog.Count + (extra ? 1 : 0) ||
@@ -59,6 +61,10 @@ static Estimate Evaluate(Dictionary<string, Part> parts)
     if (board.Ram != parts["ram"].Ram)
         errors.Add($"Для платы нужна память {board.Ram}");
 
+    var cooler = parts["cooler"];
+    if (cooler.Capacity > 0 && cooler.Capacity < cpu.W)
+        errors.Add($"Охлаждение рассчитано на {cooler.Capacity} Вт. Для процессора выберите от {cpu.W} Вт.");
+
     int requiredM2 = parts.Values.Count(p => p.Bus == "M.2");
     if (requiredM2 > board.M2)
         errors.Add(board.M2 == 0
@@ -66,7 +72,7 @@ static Estimate Evaluate(Dictionary<string, Part> parts)
             : $"На плате только {board.M2} слот M.2, выбрано дисков M.2: {requiredM2}. Замените один диск на SATA.");
 
     // Резерв на остальные компоненты, затем запас 25% и округление вверх.
-    int load = cpu.W + parts["gpu"].W + 80;
+    int load = cpu.W + parts["gpu"].W + cooler.W + 80;
     if (extra) load += parts["drive2"].Type == "HDD" ? 10 : 5;
     int minimum = (int)Math.Ceiling(load * 1.25 / 50) * 50;
     if (parts["psu"].Power < minimum)
@@ -77,7 +83,7 @@ static Estimate Evaluate(Dictionary<string, Part> parts)
 }
 
 record Estimate(int Total, int Load, int Minimum, List<string> Errors);
-record Part(int Price, string? Socket, string? Ram, int W, int Power, string? Type, int M2, string? Bus);
+record Part(int Price, string? Socket, string? Ram, int W, int Power, string? Type, int M2, string? Bus, int Capacity);
 
 
 

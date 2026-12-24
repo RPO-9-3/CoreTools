@@ -3,7 +3,7 @@ const modal=$('dialog')
 function storeRows(item){
   const q=encodeURIComponent(item.name.replaceAll(' · ',' '))
   const stores=[
-    {name:'DNS',url:item.source,price:item.type==='HDD'?null:item.price,direct:true},
+    {name:'DNS',url:item.source,price:item.estimated||item.type==='HDD'?null:item.price,direct:true},
     {name:'Ситилинк',url:'https://www.citilink.ru/search/?text='+q},
     {name:'М.Видео',url:'https://www.mvideo.ru/product-list-page?q='+q},
     {name:'Ozon',url:'https://www.ozon.ru/search/?text='+q}
@@ -49,7 +49,7 @@ export function openStores(item){
     link.append(title,action)
     $('#shops').append(link)
   }
-  box.lastElementChild.textContent=(prices.length>1?'Цены из открытых карточек и сборок за 2026 год, без доставки. ':'Цена из магазина «'+prices[0].name+'». ')+
+  box.lastElementChild.textContent=item.estimated?'Ориентировочная цена — '+money(item.price)+'. Уточните цену и наличие в магазине. Проверьте крепление и габариты корпуса.':(prices.length>1?'Цены из открытых карточек и сборок за 2026 год, без доставки. ':'Цена из магазина «'+prices[0].name+'». ')+
     'Уточните цену и наличие в своём городе.'
   modal.showModal()
 }
