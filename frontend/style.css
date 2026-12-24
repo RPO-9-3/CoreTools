@@ -91,7 +91,13 @@ h3{font-size:17px;margin:0 0 10px}
 #presets small{display:block;font-weight:400;margin-top:3px}
 #presets button[aria-pressed=true]{background:var(--tile);border-color:var(--accent)}
 #presets button[aria-pressed=true]:before{content:'✓ ';float:right}
-.shops{color:var(--accent);font-size:13px;padding:8px;white-space:nowrap}
+.shops{color:var(--accent);padding:8px;min-width:40px;min-height:40px;line-height:0}
+#editor>h3{margin-top:24px}
+#parts select{
+  appearance:none;padding-right:24px;text-overflow:ellipsis;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%233ba8dc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 3px center/15px no-repeat
+}
+@media(forced-colors:active){#parts select{appearance:auto;background:none}}
 .shops:hover{background:var(--azure);color:var(--white)}
 #shops a{display:flex;justify-content:space-between;align-items:center;color:var(--ink);background:var(--tile);padding:14px;border-radius:10px;margin-bottom:12px;text-decoration:none}
 #shops a:hover{outline:1px solid var(--accent)}
@@ -197,7 +203,7 @@ h3{font-size:17px;margin:0 0 10px}
 #editor{position:relative}
 .hero-art{
   position:absolute;top:-21px;right:0;width:calc(100% - 405px);max-width:680px;
-  height:132px;fill:var(--accent);opacity:.16;pointer-events:none
+  height:109px;fill:var(--accent);opacity:.16;pointer-events:none
 }
 .hero-art .cut{fill:var(--canvas)}
 [data-theme=dark] .hero-art{opacity:.19}
