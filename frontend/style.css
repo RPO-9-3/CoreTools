@@ -202,3 +202,17 @@ h3{font-size:17px;margin:0 0 10px}
 .hero-art .cut{fill:var(--canvas)}
 [data-theme=dark] .hero-art{opacity:.19}
 @media(max-width:720px){.hero-art{display:none}}
+
+.hero-art{overflow:hidden;mask-image:linear-gradient(transparent,#000 18% 82%,transparent)}
+@keyframes hero-fall{
+  0%{transform:translateY(-42px);opacity:0}
+  27%,73%{opacity:1}
+  100%{transform:translateY(174px);opacity:0}
+}
+@media(min-width:721px) and (prefers-reduced-motion:no-preference){
+  .hero-art .drift{animation:hero-fall var(--period) linear var(--phase) infinite}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art .drift{transform:translateY(var(--rest))}
+  .hero-art .alternate{display:none}
+}
