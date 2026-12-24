@@ -193,3 +193,12 @@ h3{font-size:17px;margin:0 0 10px}
 @media(max-width:780px){.actions{width:100%}#saved .actions button{font-size:13px;padding:8px}}
 
 #caseInfo,#coolingInfo{display:block;font-size:12px;line-height:1.4;margin-top:3px;white-space:normal}
+
+#editor{position:relative}
+.hero-art{
+  position:absolute;top:-21px;right:0;width:calc(100% - 405px);max-width:680px;
+  height:132px;fill:var(--accent);opacity:.16;pointer-events:none
+}
+.hero-art .cut{fill:var(--canvas)}
+[data-theme=dark] .hero-art{opacity:.19}
+@media(max-width:720px){.hero-art{display:none}}

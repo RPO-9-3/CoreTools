@@ -29,7 +29,45 @@
 <main>
 <section id="editor">
 <h1>Соберите свой ПК</h1>
-<p>56 моделей · 6 категорий · DNS и Ситилинк · 2026</p>
+<svg class="hero-art" viewBox="0 0 680 132" aria-hidden="true" focusable="false">
+  <defs>
+    <rect id="art-tile" width="64" height="64" rx="15"/>
+    <path id="art-blade" d="M32 24C24 17 26 6 32 6Q42 6 47 11Q38 14 37 25Z"/>
+    <g id="art-fan">
+      <circle cx="32" cy="32" r="5"/>
+      <use href="#art-blade"/><use href="#art-blade" transform="rotate(72 32 32)"/>
+      <use href="#art-blade" transform="rotate(144 32 32)"/><use href="#art-blade" transform="rotate(216 32 32)"/>
+      <use href="#art-blade" transform="rotate(288 32 32)"/>
+    </g>
+  </defs>
+  <g transform="translate(30 45) rotate(-14 32 32) scale(.8)" opacity=".6">
+    <use href="#art-tile"/>
+    <path class="cut" fill-rule="evenodd" d="M10 15L21 26L30 23L33 14L26 7A17 17 0 0 1 40 30L56 46A7 7 0 0 1 46 56L30 40A17 17 0 0 1 10 15ZM50 47a3 3 0 1 0 0 6a3 3 0 1 0 0-6Z"/>
+  </g>
+  <g transform="translate(154 12) rotate(10 32 32)">
+    <use href="#art-tile"/>
+    <g class="cut" stroke="var(--canvas)" stroke-width="5">
+      <path d="M22 7v50M32 7v50M42 7v50M7 22h50M7 32h50M7 42h50"/>
+      <rect x="16" y="16" width="32" height="32" rx="4"/>
+    </g>
+    <rect x="21" y="21" width="22" height="22" rx="3"/><rect class="cut" x="25" y="25" width="14" height="14" rx="2"/>
+  </g>
+  <g transform="translate(285 58) rotate(-9 32 32) scale(.86)" opacity=".75">
+    <use href="#art-tile"/>
+    <path class="cut" d="M22 11a23 23 0 1 0 20 0v12a13 13 0 1 1-20 0ZM28 6h8v24h-8z"/>
+  </g>
+  <g transform="translate(424 14) rotate(12 32 32) scale(1.13)">
+    <use href="#art-tile"/><use href="#art-fan" class="cut"/>
+  </g>
+  <g transform="translate(554 55) rotate(-10 48 28)" opacity=".8">
+    <rect width="99" height="54" rx="13"/>
+    <g class="cut"><path d="M8 9h8v36h-4V13H8zM21 45h43v4H21z"/>
+      <use href="#art-fan" transform="translate(17 7) scale(.56)"/>
+      <use href="#art-fan" transform="translate(53 7) scale(.56)"/>
+    </g>
+  </g>
+</svg>
+<p>64 модели · 8 категорий · DNS и Ситилинк · 2026</p>
 <h3>Готовые сборки</h3>
 <div id="presets">
 <button>Старт<small>Учёба, работа и лёгкие игры</small></button>
