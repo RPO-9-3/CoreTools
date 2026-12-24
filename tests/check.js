@@ -29,7 +29,22 @@ async function run(){
   assert.deepEqual(await check({...base,cooler:2}),{total:117584,load:293,minimum:400,errors:[]})
   assert.deepEqual(await check({...base,cooler:3}),{total:121184,load:300,minimum:400,errors:[]})
   assert.match((await check({...base,cpu:3,cooler:1})).errors.join(' '),/Охлаждение/)
-  console.log('Пройдено 19 проверок')
+  await check({...base,case:5},400)
+  const compact={...base,case:1,cooler:1}
+  assert.equal((await check(compact)).total,119474)
+  assert.match((await check({...compact,gpu:1})).errors.join(' '),/видеокарты/)
+  assert.match((await check({...compact,cooler:2})).errors.join(' '),/Высота кулера/)
+  assert.match((await check({...compact,cooler:3})).errors.join(' '),/СЖО 240/)
+  assert.match((await check({...compact,board:5})).errors.join(' '),/Плата ATX/)
+  const longCard={...base,gpu:2,psu:3,case:2,cooler:4}
+  const front=await check(longCard)
+  assert.deepEqual(front.fit,{gpuLimit:320,mount:'спереди'})
+  assert.match(front.errors.join(' '),/передней СЖО/)
+  const top=await check({...longCard,cooler:3})
+  assert.deepEqual(top.fit,{gpuLimit:378,mount:'сверху'})
+  assert.deepEqual(top.errors,[])
+  assert.deepEqual((await check({...longCard,case:4})).errors,[])
+  console.log('Проверки расчёта и габаритов пройдены')
 }
 run().catch(error=>{console.error(error);process.exitCode=1})
 

@@ -8,7 +8,7 @@ const schema='coretest_'+require('node:crypto').randomBytes(8).toString('hex')
 const admin=new Client(process.env.DATABASE_URL||require('../data/connection.json'))
 const url='http://127.0.0.1:8782/api/'
 let srv,cookie='',count=0
-const parts={cpu:0,board:0,ram:0,gpu:0,ssd:0,psu:0,cooler:2}
+const parts={cpu:0,board:0,ram:0,gpu:0,ssd:0,psu:0,cooler:2,case:2}
 async function start(){
   srv=spawn(process.execPath,['server.js'],{cwd,env:{...process.env,CORE_TEST_SCHEMA:schema,CORE_PORT:'8782'},stdio:['ignore','pipe','inherit']})
   await once(srv.stdout,'data')
@@ -40,6 +40,7 @@ async function run(){
   pass('Гость не открывает и не сохраняет сборки')
   const options=await request('options',200,{parts})
   assert(options.cpu.includes(0)&&!options.cpu.includes(1)&&!options.gpu.includes(2))
+  assert(!options.case.includes(1)&&options.case.includes(2))
   pass('Фильтр сокета и мощности')
   const second=await request('options',200,{parts:{...parts,ssd:1,board:7,drive2:0}})
   assert(second.drive2.includes(10)&&!second.drive2.includes(2))
@@ -47,8 +48,9 @@ async function run(){
   await request('register',200,a)
   await request('register',409,a)
   pass('Регистрация и повтор логина')
+  await request('builds',422,{name:'Тесный корпус',parts:{...parts,case:1}})
   const first=await request('builds',201,{name:'ПК',parts,total:1})
-  assert.equal(first.total,117584)
+  assert.equal(first.total,122374)
   await request('builds',409,{name:'ПК',parts})
   pass('Расчёт цены на сервере и запрет дубликата')
   const route='builds/'+first.id
@@ -56,9 +58,10 @@ async function run(){
   pass('Несовместимые изменения отклонены')
   await request(route,200,{name:'Новый',parts:{...parts,drive2:10}},'PUT')
   const [changed]=await request('builds',200)
+  assert.equal(changed.parts.case,2)
   assert.equal(changed.parts.cooler,2)
   assert.equal(changed.name,'Новый')
-  assert.equal(changed.total,132574)
+  assert.equal(changed.total,137364)
   pass('Изменение названия и состава')
   const copy=await request('builds',201,{name:'Копия',parts:changed.parts})
   assert.notEqual(copy.id,first.id)

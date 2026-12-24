@@ -5,7 +5,7 @@ import {setupAccount} from './auth.js'
 import {setupBuilds} from './builds.js'
 import {setupComparison} from './comparison.js'
 import {openStores} from './stores.js'
-const labels={cpu:'Процессор',cooler:'Охлаждение ЦП',board:'Материнская плата',ram:'Оперативная память',gpu:'Видеокарта',ssd:'Накопитель',psu:'Блок питания'}
+const labels={cpu:'Процессор',cooler:'Охлаждение ЦП',board:'Материнская плата',ram:'Оперативная память',gpu:'Видеокарта',ssd:'Накопитель',psu:'Блок питания',case:'Корпус'}
 let catalog, revision=0
 const ids=()=>Object.fromEntries(keys.filter(k=>k!=='drive2'||!$('#drive2').closest('.row').hidden).map(k=>[k,+$('#'+k).value]))
 function toggleDrive(enabled){
@@ -50,11 +50,21 @@ async function refresh(){
 
   $('#slots').classList.toggle('overLimit',used>board.m2)
   for(const k in parts) updateRow(k,parts[k])
+  setText($('#caseInfo'),'')
   filterChoices(parts,rev)
   const status=$('#status')
   try{
     const r=await checkParts(parts)
     if(rev!==revision)return
+    const box=catalog.case[parts.case]
+    const fit=r.fit
+    const details=fit?[
+      box.formats.join(' / '),
+      'Видеокарта до '+fit.gpuLimit+' мм',
+      'Кулер до '+box.maxHeight+' мм',
+      fit.mount?'СЖО '+fit.mount:box.front.length?'СЖО '+box.front.join(' / ')+' мм':'Без СЖО 240 / 360 мм'
+    ].join(' · '):'Размеры своего корпуса проверьте вручную'
+    setText($('#caseInfo'),details)
     setPowerLevel(r.total,preset)
     countTo($('#total'),r.total,money,350)
     budgetInfo(r.total)
@@ -62,7 +72,7 @@ async function refresh(){
     updatePower(r.load,catalog.psu[parts.psu].power)
     setText($('#minimum'),r.minimum+' Вт')
     status.classList.toggle('bad',!!r.errors.length)
-    setText(status,r.errors.join('\n')||'✓  Компоненты совместимы')
+    setText(status,r.errors.join('\n')||(!fit?'Проверьте размеры своего корпуса':!parts.cooler?'Проверьте размеры своего охлаждения':'✓  Компоненты совместимы'))
     $('form button').disabled=!!r.errors.length
   }catch(e){
     if(rev!==revision)return
@@ -94,9 +104,9 @@ async function init(){
     source.onclick=()=>openStores(catalog[key][$('#'+key).value])
     row.append(source)
     $('#parts').append(row)
-    if(key==='cooler'){
+    if(key==='cooler'||key==='case'){
       const note=document.createElement('small')
-      note.id='coolingInfo'
+      note.id=key==='case'?'caseInfo':'coolingInfo'
       row.querySelector('label').append(note)
     }
     if(key==='drive2'){
@@ -117,7 +127,7 @@ async function init(){
       }
     }
     catalog[key].forEach((p,i)=>{
-      const spec=key==='cooler'?[]:[p.socket,p.ram,(p.power||p.w)?(p.power||p.w)+' Вт':''].filter(Boolean)
+      const spec=key==='cooler'?(p.height?[p.height+' мм']:[]):[p.format,p.length&&p.length+' мм',p.socket,p.ram,(p.power||p.w)?(p.power||p.w)+' Вт':''].filter(Boolean)
       const prefix=key==='cooler'&&p.capacity?(p.radiator?'СЖО '+p.radiator+' мм':'Кулер')+' · ':key==='board'?(p.m2?p.m2+'× M.2':'Без M.2')+' · ':''
       const option=new Option(prefix+[catalog[key]===catalog.ssd?driveName(p):p.name,...spec].join(' · '),i)
       $('#'+key).add(option)
@@ -136,7 +146,7 @@ function show(list){
 }
 $('#main').onclick=()=>show(false)
 const keys=Object.keys(labels).flatMap(k=>k==='ssd'?[k,'drive2']:[k])
-const presets=[[4,1,7,0,7,0,0],[0,2,0,0,0,0,0],[3,4,5,4,2,2,3]].map((values,i)=>({
+const presets=[[4,1,7,0,7,0,0,1],[0,2,0,0,0,0,0,2],[3,4,5,4,2,2,3,4]].map((values,i)=>({
  name:['Старт','Баланс','Максимум'][i],parts:Object.fromEntries(Object.keys(labels).map((k,j)=>[k,values[j]]))}))
 function updateRow(k,i){
   const item=catalog[k][i], price=$('#price-'+k)
@@ -144,6 +154,7 @@ function updateRow(k,i){
   const previous=price.dataset.index
   price.dataset.index=i
   price.textContent=(item.estimated?'≈ ':'')+money(item.price)
+  if(k==='case')price.nextElementSibling.hidden=!item.formats
   if(k==='cooler'){
     const row=price.closest('.row')
     row.querySelector('.icon').innerHTML=partIcon(item.radiator?'liquid':'cooler')
@@ -159,7 +170,7 @@ function updateRow(k,i){
   for(const opt of changed){
     const part=catalog[k][+opt.value]
     if(!opt.dataset.title)opt.dataset.title=opt.text.split(' — ')[0]
-    setText(opt,opt.dataset.title+(opt.selected?'':' — '+money(part.price)))
+    setText(opt,opt.dataset.title+(opt.selected?'':' — '+(part.estimated?'≈ ':'')+money(part.price)))
   }
 }
 function setTheme(value){

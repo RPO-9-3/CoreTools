@@ -128,7 +128,8 @@
           "reviews": 13
         }
       },
-      "m2": 2
+      "m2": 2,
+      "format": "Micro-ATX"
     },
     {
       "name": "GIGABYTE B650M K",
@@ -144,7 +145,8 @@
           "reviews": 2
         }
       },
-      "m2": 2
+      "m2": 2,
+      "format": "Micro-ATX"
     },
     {
       "name": "MSI PRO B760M-P DDR4",
@@ -160,7 +162,8 @@
           "reviews": 11
         }
       },
-      "m2": 2
+      "m2": 2,
+      "format": "Micro-ATX"
     },
     {
       "name": "GIGABYTE B850 GAMING WF6",
@@ -168,7 +171,8 @@
       "source": "https://www.dns-shop.ru/product/d9d2506a05fed21a/materinskaa-plata-gigabyte-b850-gaming-wf6/",
       "socket": "AM5",
       "ram": "DDR5",
-      "m2": 3
+      "m2": 3,
+      "format": "ATX"
     },
     {
       "name": "MSI PRO B650-S WIFI",
@@ -184,7 +188,8 @@
           "reviews": 4
         }
       },
-      "m2": 2
+      "m2": 2,
+      "format": "ATX"
     },
     {
       "name": "ASRock B850 Riptide WiFi",
@@ -192,7 +197,8 @@
       "source": "https://www.dns-shop.ru/product/34adcba6086bd21a/materinskaa-plata-asrock-b850-riptide-wifi/",
       "socket": "AM5",
       "ram": "DDR5",
-      "m2": 4
+      "m2": 4,
+      "format": "ATX"
     },
     {
       "name": "MSI X870E GAMING PLUS WIFI",
@@ -208,7 +214,8 @@
           "reviews": 1
         }
       },
-      "m2": 3
+      "m2": 3,
+      "format": "ATX"
     },
     {
       "name": "GIGABYTE A520M K V2",
@@ -230,7 +237,8 @@
           "url": "https://www.mvideo.ru/products/400630422"
         }
       },
-      "m2": 1
+      "m2": 1,
+      "format": "Micro-ATX"
     },
     {
       "name": "Gigabyte B760 GAMING X D4 GEN5",
@@ -246,7 +254,8 @@
           "reviews": 61
         }
       },
-      "m2": 3
+      "m2": 3,
+      "format": "ATX"
     },
     {
       "name": "MSI B760 GAMING PLUS WIFI",
@@ -254,7 +263,8 @@
       "source": "https://www.dns-shop.ru/product/b53ec787e255ed20/materinskaa-plata-msi-b760-gaming-plus-wifi/",
       "socket": "LGA1700",
       "ram": "DDR5",
-      "m2": 2
+      "m2": 2,
+      "format": "ATX"
     },
     {
       "name": "ASUS TUF GAMING B850M-PLUS",
@@ -262,7 +272,8 @@
       "source": "https://www.dns-shop.ru/product/beb853f725c79944/materinskaa-plata-asus-tuf-gaming-b850m-plus/",
       "socket": "AM5",
       "ram": "DDR5",
-      "m2": 3
+      "m2": 3,
+      "format": "Micro-ATX"
     }
   ],
   "ram": [
@@ -345,21 +356,24 @@
           "rating": 4.4,
           "reviews": 5
         }
-      }
+      },
+      "length": 197
     },
     {
       "name": "Palit GeForce RTX 5060 Ti Dual",
       "price": 75999,
       "source": "https://www.dns-shop.ru/product/98cba08705f4d9cb/videokarta-palit-geforce-rtx-5060-ti-dual-ne7506t019p1-gb2062d/",
       "w": 180,
-      "score": 56
+      "score": 56,
+      "length": 262.1
     },
     {
       "name": "Palit GeForce RTX 5080 GamingPro V1",
       "price": 124999,
       "source": "https://www.dns-shop.ru/product/b9e214922afad9cb/videokarta-palit-geforce-rtx-5080-gamingpro-v1-ne75080019t2-gb2031y/",
       "w": 360,
-      "score": 100
+      "score": 100,
+      "length": 331.9
     },
     {
       "name": "Palit GeForce RTX 5070 Infinity 3",
@@ -372,14 +386,16 @@
           "price": 110999,
           "url": "https://www.mvideo.ru/products/400535385/specification"
         }
-      }
+      },
+      "length": 291.9
     },
     {
       "name": "Acer AMD Radeon RX 9070 Predator BiFrost OC",
       "price": 64999,
       "source": "https://www.dns-shop.ru/product/b55849207ef3d582/videokarta-acer-amd-radeon-rx-9070-predator-bifrost-oc-dpz4gwwp01/",
       "w": 220,
-      "score": 75
+      "score": 75,
+      "length": 297
     },
     {
       "name": "GIGABYTE GeForce RTX 5070 WINDFORCE OC SFF",
@@ -394,14 +410,16 @@
           "rating": 5,
           "reviews": 22
         }
-      }
+      },
+      "length": 282
     },
     {
       "name": "Palit GeForce RTX 5070 GamingPro",
       "price": 154999,
       "source": "https://www.dns-shop.ru/product/db789f5be780d582/videokarta-palit-geforce-rtx-5070-gamingpro-ne75070019k9-gb2050a/",
       "w": 250,
-      "score": 72
+      "score": 72,
+      "length": 331.9
     },
     {
       "name": "GIGABYTE RTX 3050 WINDFORCE V2 OC 6 ГБ",
@@ -416,7 +434,8 @@
           "rating": 4.8,
           "reviews": 12
         }
-      }
+      },
+      "length": 191
     }
   ],
   "ssd": [
@@ -690,7 +709,8 @@
       "capacity": 100,
       "w": 2,
       "source": "https://www.dns-shop.ru/product/403ba4c51d22ed20/kuler-dla-processora-deepcool-ag200-r-ag200-bknnmn-g-cernyj/",
-      "estimated": true
+      "estimated": true,
+      "height": 133
     },
     {
       "name": "DeepCool AK400",
@@ -698,7 +718,8 @@
       "capacity": 220,
       "w": 3,
       "source": "https://www.dns-shop.ru/product/ef120e526912ed20/kuler-dla-processora-deepcool-ak400-r-ak400-bknnmn-g-1-cernyj/",
-      "estimated": true
+      "estimated": true,
+      "height": 155
     },
     {
       "name": "DeepCool LE520",
@@ -717,6 +738,87 @@
       "source": "https://www.dns-shop.ru/product/fd669044e3f7ed20/sistema-ohlazdenia-deepcool-le720-cernaa/",
       "radiator": 360,
       "estimated": true
+    }
+  ],
+  "case": [
+    {
+      "name": "Свой корпус",
+      "price": 0
+    },
+    {
+      "name": "DeepCool MATREXX 30",
+      "price": 3190,
+      "estimated": true,
+      "source": "https://www.dns-shop.ru/product/542050e0358e3332/korpus-deepcool-matrexx-30-dp-matx-matrexx30-cernyj/",
+      "formats": [
+        "Micro-ATX"
+      ],
+      "maxGpu": 250,
+      "maxHeight": 151,
+      "top": [],
+      "front": [],
+      "frontGpu": 0
+    },
+    {
+      "name": "DeepCool CC360 ARGB",
+      "price": 4790,
+      "estimated": true,
+      "source": "https://www.dns-shop.ru/product/4e2ab380df16ed20/korpus-deepcool-cc360-argb-r-cc360-bkapm3-g-1-cernyj/",
+      "formats": [
+        "Micro-ATX"
+      ],
+      "maxGpu": 378,
+      "maxHeight": 165,
+      "top": [
+        240
+      ],
+      "front": [
+        240,
+        360
+      ],
+      "frontGpu": 320
+    },
+    {
+      "name": "DeepCool CH510",
+      "price": 6390,
+      "estimated": true,
+      "source": "https://www.dns-shop.ru/product/d924a9c0f12eed20/korpus-deepcool-ch510-r-ch510-bknne1-g-1-cernyj/",
+      "formats": [
+        "ATX",
+        "Micro-ATX"
+      ],
+      "maxGpu": 380,
+      "maxHeight": 175,
+      "top": [
+        240,
+        360
+      ],
+      "front": [
+        240,
+        360
+      ],
+      "frontGpu": 0
+    },
+    {
+      "name": "DeepCool CH560",
+      "price": 8290,
+      "estimated": true,
+      "source": "https://www.dns-shop.ru/product/92e705ed050eed20/korpus-deepcool-ch560-r-ch560-bkape4-g-1-cernyj/",
+      "formats": [
+        "ATX",
+        "Micro-ATX"
+      ],
+      "maxGpu": 380,
+      "maxHeight": 175,
+      "top": [
+        240,
+        360
+      ],
+      "front": [
+        240,
+        360
+      ],
+      "frontGpu": 0
     }
   ]
 }

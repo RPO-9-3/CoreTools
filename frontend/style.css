@@ -192,4 +192,4 @@ h3{font-size:17px;margin:0 0 10px}
 #saved article:empty{display:none}
 @media(max-width:780px){.actions{width:100%}#saved .actions button{font-size:13px;padding:8px}}
 
-#coolingInfo{display:block;font-size:12px;line-height:1.4;margin-top:3px;white-space:normal}
+#caseInfo,#coolingInfo{display:block;font-size:12px;line-height:1.4;margin-top:3px;white-space:normal}

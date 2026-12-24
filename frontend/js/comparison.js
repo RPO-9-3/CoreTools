@@ -55,7 +55,7 @@ export function setupComparison({catalog,keys,labels,ids,presets,sum,checkParts,
         line('Игровой индекс',rating(a)[0]+' / 100',rating(b)[0]+' / 100')
         for(const k of keys){
           if(k==='drive2'&&a[k]==null&&b[k]==null)continue
-          const detail=i=>{if(i==null)return k==='cooler'?'Своё охлаждение':'Нет';const p=catalog[k][i];return [catalog[k]===catalog.ssd?driveName(p):p.name,p.radiator&&p.radiator+' мм',p.capacity&&'до '+p.capacity+' Вт',p.ram,p.power&&p.power+' Вт',money(p.price)].filter(Boolean).join(' · ')}
+          const detail=i=>{if(i==null)return ['cooler','case'].includes(k)?catalog[k][0].name:'Нет';const p=catalog[k][i];return [catalog[k]===catalog.ssd?driveName(p):p.name,p.format,p.length&&p.length+' мм',p.height&&p.height+' мм',p.radiator&&p.radiator+' мм',p.capacity&&'до '+p.capacity+' Вт',p.ram,p.power&&p.power+' Вт',money(p.price)].filter(Boolean).join(' · ')}
           line(labels[k]||"Второй накопитель",detail(a[k]),detail(b[k]))
         }
         try{
@@ -63,7 +63,15 @@ export function setupComparison({catalog,keys,labels,ids,presets,sum,checkParts,
           if(n!==token)return
           line('Потребление',...results.map(r=>r.load+' Вт'))
           line('Рекомендуемый БП',...results.map(r=>r.minimum+' Вт'))
-          line('Совместимость',...results.map(r=>r.errors.join('. ')||'Совместимо'))
+          line('Место для видеокарты',...results.map(r=>r.fit?'До '+r.fit.gpuLimit+' мм':'Неизвестно'))
+          if(results.some(r=>r.fit?.mount))
+            line('Крепление СЖО',...results.map(r=>r.fit?.mount||'—'))
+          const builds=[a,b]
+          line('Совместимость',...results.map((r,i)=>{
+            if(r.errors.length)return r.errors.join('. ')
+            if(!r.fit)return 'Проверьте свой корпус'
+            return builds[i].cooler?'Совместимо':'Проверьте своё охлаждение'
+          }))
         }catch(e){if(n===token)line('Проверка',e.message,e.message)}
       }
       draw()

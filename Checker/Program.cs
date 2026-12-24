@@ -16,6 +16,7 @@ IResult Check(Dictionary<string,int> ids, bool options)
 {
     // Сборки до добавления охлаждения используют собственный кулер.
     ids.TryAdd("cooler", 0);
+    ids.TryAdd("case", 0);
     var parts = new Dictionary<string, Part>();
     bool extra = ids.TryGetValue("drive2", out int second);
     if (ids.Count != catalog.Count + (extra ? 1 : 0) ||
@@ -65,6 +66,8 @@ static Estimate Evaluate(Dictionary<string, Part> parts)
     if (cooler.Capacity > 0 && cooler.Capacity < cpu.W)
         errors.Add($"Охлаждение рассчитано на {cooler.Capacity} Вт. Для процессора выберите от {cpu.W} Вт.");
 
+    var fit = CheckCase(parts["case"], board, parts["gpu"], cooler, errors);
+
     int requiredM2 = parts.Values.Count(p => p.Bus == "M.2");
     if (requiredM2 > board.M2)
         errors.Add(board.M2 == 0
@@ -79,11 +82,44 @@ static Estimate Evaluate(Dictionary<string, Part> parts)
         errors.Add($"Выберите блок питания от {minimum} Вт");
 
     int total = parts.Values.Sum(part => part.Price);
-    return new Estimate(total, load, minimum, errors);
+    return new Estimate(total, load, minimum, errors, fit);
 }
 
-record Estimate(int Total, int Load, int Minimum, List<string> Errors);
-record Part(int Price, string? Socket, string? Ram, int W, int Power, string? Type, int M2, string? Bus, int Capacity);
+static CaseFit? CheckCase(Part box, Part board, Part gpu, Part cooler, List<string> errors)
+{
+    if (box.Formats is null) return null; // Собственный корпус без известных размеров.
+    if (!box.Formats.Contains(board.Format))
+        errors.Add($"Плата {board.Format} не подходит. Корпус поддерживает {string.Join(", ", box.Formats)} из каталога.");
+    if (cooler.Height > box.MaxHeight)
+        errors.Add($"Высота кулера {cooler.Height} мм, в корпусе доступно {box.MaxHeight} мм.");
+
+    int limit = box.MaxGpu;
+    string? mount = null;
+    if (cooler.Radiator > 0)
+    {
+        // Верхнее крепление сохраняет весь запас длины видеокарты.
+        if (box.Top?.Contains(cooler.Radiator) == true) mount = "сверху";
+        else if (box.Front?.Contains(cooler.Radiator) == true)
+        {
+            mount = "спереди";
+            limit = box.FrontGpu;
+        }
+        else errors.Add($"В корпусе нет крепления для СЖО {cooler.Radiator} мм.");
+    }
+    if (gpu.Length > limit)
+    {
+        var reason = mount == "спереди" ? " с передней СЖО" : "";
+        errors.Add($"Длина видеокарты {gpu.Length} мм, предел{reason} — {limit} мм.");
+    }
+    return new CaseFit(limit, mount);
+}
+
+record CaseFit(int GpuLimit, string? Mount);
+record Estimate(int Total, int Load, int Minimum, List<string> Errors,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] CaseFit? Fit);
+record Part(int Price, string? Socket, string? Ram, int W, int Power, string? Type, int M2, string? Bus, int Capacity,
+    string? Format, string[]? Formats, double Length, int Height, int Radiator,
+    int MaxGpu, int MaxHeight, int[]? Top, int[]? Front, int FrontGpu);
 
 
 
