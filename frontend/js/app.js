@@ -1,9 +1,9 @@
-import {$,money,setText,api} from './common.js'
+import {$,money,setText,api,sharing} from './common.js'
 import {partIcon} from './icons.js'
 import {stopCounter,countTo,updatePower,setPowerLevel,presetButtons,counters} from './animations.js'
 import {setupAccount} from './auth.js'
 import {setupBuilds} from './builds.js'
-import {setupComparison} from './comparison.js'
+import {setupComparison,assess} from './comparison.js'
 import {openStores} from './stores.js'
 const labels={cpu:'Процессор',cooler:'Охлаждение ЦП',board:'Материнская плата',ram:'Оперативная память',gpu:'Видеокарта',ssd:'Накопитель',psu:'Блок питания',case:'Корпус'}
 let catalog, revision=0
@@ -51,6 +51,10 @@ async function refresh(){
   $('#slots').classList.toggle('overLimit',used>board.m2)
   for(const k in parts) updateRow(k,parts[k])
   setText($('#caseInfo'),'')
+  for(const id of ['#shareNote','#basis','#tips'])setText($(id),'')
+  $('#copyLink').hidden=true
+  setText($('#score'),'—')
+  options=api('options',{parts}).catch(()=>null)
   filterChoices(parts,rev)
   const status=$('#status')
   try{
@@ -67,13 +71,18 @@ async function refresh(){
     setText($('#caseInfo'),details)
     setPowerLevel(r.total,preset)
     countTo($('#total'),r.total,money,350)
-    budgetInfo(r.total)
+
     countTo($('#load'),r.load,n=>n+' Вт')
     updatePower(r.load,catalog.psu[parts.psu].power)
     setText($('#minimum'),r.minimum+' Вт')
     status.classList.toggle('bad',!!r.errors.length)
     setText(status,r.errors.join('\n')||(!fit?'Проверьте размеры своего корпуса':!parts.cooler?'Проверьте размеры своего охлаждения':'✓  Компоненты совместимы'))
     $('form button').disabled=!!r.errors.length
+    const allowed=await options
+    if(rev===revision)assess({catalog,parts,result:r,allowed,presets,sum,apply(k,i){
+      $('#'+k).value=i
+      refresh()
+    }})
   }catch(e){
     if(rev!==revision)return
     for(const el of [$('#total'),$('#load'),$('#minimum')]){
@@ -138,6 +147,12 @@ async function init(){
   restore(presets[1].parts)
   $('#parts').onchange=refresh
   refresh()
+  sharing({catalog,keys,labels,ids,sum,open(parts){
+    resetEditing()
+    show(false)
+    restore(parts)
+    refresh()
+  }})
 }
 function show(list){
   $('#duel').hidden=true; $('#compare').className=''; $('#editor').hidden=list
@@ -147,8 +162,8 @@ function show(list){
 }
 $('#main').onclick=()=>show(false)
 const keys=Object.keys(labels).flatMap(k=>k==='ssd'?[k,'drive2']:[k])
-const presets=[[4,1,7,0,7,0,0,1],[0,2,0,0,0,0,0,2],[3,4,5,4,2,2,3,4]].map((values,i)=>({
- name:['Старт','Баланс','Максимум'][i],parts:Object.fromEntries(Object.keys(labels).map((k,j)=>[k,values[j]]))}))
+const presets=[[4,1,7,0,7,0,0,1],[0,2,0,0,0,0,0,2],[1,2,1,2,4,1,1,3],[3,4,5,4,2,2,3,4]].map((values,i)=>({
+ name:['Старт','Баланс','Гейминг','Максимум'][i],parts:Object.fromEntries(Object.keys(labels).map((k,j)=>[k,values[j]]))}))
 function updateRow(k,i){
   const item=catalog[k][i], price=$('#price-'+k)
   if(price.dataset.index===String(i))return
@@ -193,21 +208,15 @@ presetButtons.forEach((btn,i)=>btn.onclick=()=>{
   refresh()
 })
 const sum=parts=>keys.reduce((s,k)=>s+(catalog[k][parts[k]]?.price??0),0)
-function budgetInfo(total){
-  const limit=Number($('#budget').value)
-  const diff=limit-total
-  setText($('#balance'),limit>0?(diff<0?'Сверх бюджета на ':'Осталось ')+money(Math.abs(diff)):'')
-  $('#balance').classList.toggle('over',limit>0&&diff<0)
-}
-$('#budget').oninput=()=>{if(catalog)budgetInfo(sum(ids()))}
-
+let options
 const filter=$('#compatible')
 async function filterChoices(parts,rev){
   const hint=$('#filterHint')
   const active=filter.checked
   if(!active&&!filter.dataset.applied)return
   try{
-    const allowed=active?await api('options',{parts}):null
+    const allowed=active?await options:null
+    if(active&&!allowed)throw Error('Не удалось проверить замены')
     if(rev!==revision||filter.checked!==active)return
     filter.dataset.applied=active?'yes':''
     for(const key of keys){

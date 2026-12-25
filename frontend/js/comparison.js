@@ -1,9 +1,10 @@
 import {$,money,api} from './common.js'
+export function getRating(catalog,p){
+  const c=catalog.cpu[p.cpu].score,g=catalog.gpu[p.gpu].score,m=catalog.ram[p.ram].gb
+  return [Math.round((c*.3+g*.7)*(m<16?.75:1)),c,g,Math.min(m/32*100,100)]
+}
 export function setupComparison({catalog,keys,labels,ids,presets,sum,checkParts,driveName,show,identify}){
-  function rating(p){
-    const c=catalog.cpu[p.cpu].score,g=catalog.gpu[p.gpu].score,m=catalog.ram[p.ram].gb
-    return [Math.round((c*.3+g*.7)*(m<16?.75:1)),c,g,Math.min(m/32*100,100)]
-  }
+  const rating=p=>getRating(catalog,p)
   const modal=$('dialog')
   $('#close').onclick=()=>modal.close()
   $('#perf').onclick=()=>{
@@ -29,8 +30,8 @@ export function setupComparison({catalog,keys,labels,ids,presets,sum,checkParts,
       box.innerHTML='<div class="pair"><b>Параметр</b><select aria-label="Первая сборка"></select><select aria-label="Вторая сборка"></select></div><div id="rows"></div>'
       const menus=[...box.querySelectorAll('select')]
       menus.forEach((s,i)=>{
-        options.forEach((o,j)=>s.add(new Option((j>3?'Моя · ':'')+o.name,j)))
-        s.value=i?3:0
+        options.forEach((o,j)=>s.add(new Option((j>presets.length?'Моя · ':'')+o.name,j)))
+        s.value=i?presets.length:0
         s.onchange=draw
       })
       let token=0
@@ -78,4 +79,44 @@ export function setupComparison({catalog,keys,labels,ids,presets,sum,checkParts,
     }catch(e){box.textContent=e.message}
   }
   
+}
+
+export function assess({catalog,parts,result,allowed,presets,sum,apply}){
+  const tips=$('#tips')
+  if(result.errors.length||!parts.case||!parts.cooler){
+    $('#basis').textContent=result.errors.length?'Сначала устраните несовместимость.':'Для оценки выберите корпус и охлаждение с известной ценой.'
+    return
+  }
+  const index=p=>getRating(catalog,p)[0]
+  const best=Math.max(...presets.map(({parts:p})=>index(p)/sum(p)))
+  const score=Math.min(10,10*index(parts)/result.total/best)
+  $('#score').textContent=score.toFixed(1).replace('.',',')+' / 10'
+  $('#basis').textContent=money(Math.round(result.total/index(parts)))+' за балл игрового индекса'
+  if(!allowed){tips.textContent='Не удалось проверить замены.';return}
+  const rules={
+    cpu:(a,b)=>b.score>=a.score,
+    gpu:(a,b)=>b.score>=a.score,
+    ram:(a,b)=>b.gb>=a.gb,
+    board:(a,b)=>b.m2>=a.m2,
+    cooler:(_,b)=>b.capacity>0,
+    case:(_,b)=>!!b.formats,
+    psu:(a,b)=>b.power>=a.power
+  }
+  const reasons={cpu:'Индекс процессора не ниже',gpu:'Игровой индекс не ниже',ram:'Объём памяти не меньше',board:'Не меньше слотов M.2, проверьте порты',cooler:'Хватает теплоотвода по расчёту',case:'Детали помещаются по каталогу',psu:'Мощность не ниже, проверьте разъёмы'}
+  const choices=[]
+  for(const [k,accept] of Object.entries(rules)){
+    const a=catalog[k][parts[k]]
+    const i=allowed[k].filter(i=>accept(a,catalog[k][i])).sort((i,j)=>catalog[k][i].price-catalog[k][j].price)[0]
+    const b=catalog[k][i]
+    if(b&&a.price>b.price)choices.push({k,i,b,saved:a.price-b.price})
+  }
+  if(!choices.length)tips.textContent='Более дешёвых замен по выбранным критериям не найдено.'
+  else tips.textContent='Можно сэкономить'
+  for(const {k,i,b,saved} of choices.sort((a,b)=>b.saved-a.saved).slice(0,2)){
+    const btn=document.createElement('button'),title=document.createElement('strong')
+    title.textContent='Заменить · −'+money(saved)
+    btn.append(title,b.name+' · '+reasons[k])
+    btn.onclick=()=>apply(k,i)
+    tips.append(btn)
+  }
 }
