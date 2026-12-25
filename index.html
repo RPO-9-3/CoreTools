@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoreTools — Конфигуратор ПК</title>
+<link id="favicon" rel="icon" type="image/svg+xml">
+<style>:root{
+  --azure:#00638e; --ice:#bfd8e3; --white:#fff; --onyx:#141414;
+  --accent:var(--azure); --ink:var(--onyx); --panel:var(--white); --line:#d3e2e9;
+  --muted:#435e6c; --tile:#e5f1f6; --canvas:#f2f7f9; --green:#006b40;
+  --disabled:#e5e9ef; --disabled-ink:#637089; --warning:#d96243;
+  --quick:200ms; --fade:400ms; --power-time:300ms; --pulse:480ms; --shine:650ms;
+  --slow:6s; --medium:2.5s; --fast:.8s;
+  --ring:inset 0 0 0 1px var(--accent);
+  --balance-bg:linear-gradient(115deg,#000 -20%,#004a6b 48%,var(--azure) 83%,#8cb9cc 140%);
+  --max-bg:linear-gradient(125deg,#4804bd,#790ade 52%,#a00cb9);
+  --max-light:#f3acff; --gaming-light:#72efff;
+  --max-edge:inset 0 2px 0 var(--max-light),inset 0 9px 22px -10px #ff69fe;
+  --violet-halo:radial-gradient(ellipse,#f4a6ff99,transparent 70%);
+  --gaming-bg:linear-gradient(115deg,#050e20 0%,#003665 51%,#0066a1 100%);
+  --gaming-edge:inset 0 2px 0 var(--gaming-light),inset 0 8px 18px -9px #30dfff;
+  --fan-halo:radial-gradient(ellipse,#68cdff59,transparent 70%);
+  --neon-halo:radial-gradient(ellipse,#30f1ff88,transparent 69%);
+}
+[data-theme=dark]{
+  color-scheme:dark; --accent:var(--ice); --ink:var(--white); --panel:var(--onyx);
+  --line:#2b2b2b; --muted:#a9bfca; --tile:#22282c; --canvas:#000; --green:#72e5a9;
+  --disabled:var(--line); --disabled-ink:var(--ice)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px "Segoe UI",sans-serif}
+header,article,aside,dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+header div,main{max-width:1160px;margin:auto;padding:0 26px}
+header div,.row{display:flex;align-items:center;gap:20px}
+header .brand{margin-right:auto;display:flex;align-items:center;gap:11px;font:700 28px/1 Arial,sans-serif;letter-spacing:-1.35px}
+.brand svg,.active,.meter b{color:var(--accent)}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:9px;padding:12px;background:none;cursor:pointer}
+header button{padding:22px 4px;color:var(--muted);border-radius:0}
+.active{border-bottom:3px solid var(--accent);font-weight:600}
+h1{font-size:38px;letter-spacing:-1.3px;margin:32px 0 4px}
+p,small,details,label{color:var(--muted)}
+p{margin:5px 0 24px}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:22px;align-items:start}
+article,aside{border-radius:18px;overflow:hidden}
+.row{padding:18px 16px;gap:12px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.icon,#perf,#theme,.pair select,#profile{background:var(--tile);color:var(--accent)}
+.icon{position:relative;display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:10px}
+.icon svg{width:32px;height:32px;transition:transform var(--quick) ease}
+label{flex:1;min-width:0;font-size:13px}
+select{display:block;width:100%;font-size:16px;font-weight:600;color:var(--ink);padding:5px 0}
+option{background:var(--panel)}
+.row>b{min-width:94px;text-align:right}
+.top,.body{padding:24px}
+.top svg,.body b{float:right}
+#total{display:block;font-size:34px;margin:6px 0;letter-spacing:-1px}
+.top small{color:inherit;font-size:13px;letter-spacing:0}
+#status{background:var(--tile);color:var(--accent);padding:12px;border-radius:10px;margin-bottom:20px;font-weight:600;white-space:pre-line}
+#status.bad{background:#fff0eb;color:#ae3719}
+.body b{color:var(--ink)}
+.body p{margin-bottom:12px}
+details{font-size:14px;line-height:1.55}
+summary{cursor:pointer}
+input,form button{width:100%;margin-top:12px}
+input{border:1px solid var(--line);cursor:text}
+form button,#saved button{background:var(--accent);color:var(--panel);font-weight:650}
+button:disabled{background:var(--disabled);color:var(--disabled-ink);cursor:default}
+#msg{display:block;margin-top:8px}
+#saved span{flex:1;overflow-wrap:anywhere}
+#theme{padding:9px 14px;border-radius:20px}
+#perf:hover{box-shadow:var(--ring)}
+@media(max-width:780px){header div{flex-wrap:wrap;gap:8px;padding:10px}header b{width:100%}header button,#theme{font-size:13px;padding:6px 2px}#theme{margin-left:auto}.pair{padding:6px;font-size:13px}.pair>*{padding:4px}#rows .pair:first-child{font-size:14px}.row{padding:14px 8px}#presets{gap:4px}}
+#perf{width:100%;margin:2px 0 12px;font-weight:600}
+
+.row:hover{background:var(--tile)}
+dialog{border-radius:20px;width:min(480px,95vw);padding:26px}
+dialog::backdrop{background:#070c17b8;}
+#close,.dismiss{float:right;font-size:26px;padding:0 6px}
+h2{margin:0 0 12px}
+.meter b{float:right}
+progress{display:block;width:100%;accent-color:var(--azure);height:14px;margin:6px 0 16px}
+.pair{display:grid;grid-template-columns:24% 38% 38%;align-items:center;padding:12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.pair>*{padding:8px;min-width:0}
+.pair select{width:96%;border-radius:8px}
+.same,.pair span:first-child{color:var(--muted)}
+#rows .pair:first-child{font-size:20px;font-weight:bold;color:var(--accent)}
+main{padding-bottom:42px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+@media(max-width:620px){
+  main{padding:0 10px 42px}h1{font-size:29px}select{font-size:14px}
+  .row{padding:12px 8px;gap:4px}.row>b{min-width:70px;font-size:14px}
+}
+@media(max-width:620px){.icon{width:34px;height:36px;border-radius:7px}.icon svg{width:26px;height:26px}#parts .row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 8px}#parts label{grid-column:2/4;grid-row:1}#parts .icon{grid-row:1/3}#parts .row>b{text-align:left;font-size:13px}}
+
+h3{font-size:17px;margin:0 0 10px}
+#presets{display:grid;gap:10px;margin-bottom:16px;grid-template-columns:repeat(4,1fr)}
+#presets button{position:relative;background:var(--panel);border:1px solid var(--line);font-size:16px;font-weight:650;text-align:left;padding:13px 16px;height:100%}
+#presets small{display:block;font-weight:400;margin-top:3px}
+#presets button:nth-child(1){--glow:#91a9b5}
+#presets button:nth-child(2){--glow:#339ad2}
+#presets button:nth-child(3){--glow:#00baf5;--rim:var(--gaming-light)}
+#presets button:nth-child(4){--glow:#af38ff;--rim:var(--max-light)}
+#presets button[aria-pressed=true]{
+  background:color-mix(in srgb,var(--glow) 11%,var(--panel));
+  border-color:var(--glow);
+  box-shadow:0 0 10px color-mix(in srgb,var(--glow) 52%,transparent),
+    inset 0 0 14px color-mix(in srgb,var(--glow) 22%,transparent)
+}
+[data-theme=dark] #presets button[aria-pressed=true]{border-color:var(--rim,var(--glow))}
+#presets button[aria-pressed=true]::before{color:var(--glow)}
+#presets button[aria-pressed=true]:before{content:'✓ ';float:right}
+.shops{color:var(--accent);padding:8px;min-width:40px;min-height:40px;line-height:0}
+#editor>h3{margin-top:24px}
+#parts select{
+  appearance:none;padding-right:24px;text-overflow:ellipsis;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%233ba8dc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 3px center/15px no-repeat
+}
+@media(forced-colors:active){#parts select{appearance:auto;background:none}}
+.shops:hover{background:var(--azure);color:var(--white)}
+#shops a{display:flex;justify-content:space-between;align-items:center;color:var(--ink);background:var(--tile);padding:14px;border-radius:10px;margin-bottom:12px;text-decoration:none}
+#shops a:hover{outline:1px solid var(--accent)}
+#shops span{text-align:right;color:var(--accent);font-size:14px}
+@media(min-width:721px) and (max-width:980px){#presets{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){#presets{grid-template-columns:1fr}#presets button{font-size:14px;padding:8px 10px}#presets small{font-size:12px;display:inline;margin-left:8px}.shops{padding:3px}}
+
+#profile{position:relative;display:grid;place-items:center;border-radius:50%;width:40px;height:40px;padding:0}
+#profile.signed:after{content:'';position:absolute;bottom:1px;right:1px;width:9px;height:9px;border-radius:50%;background:#48bc90;border:2px solid var(--panel)}
+#account{max-width:410px}
+
+#credentials label{display:block;color:var(--ink);margin:14px 0}
+#credentials input{margin-top:5px}
+#switchAuth,#logout{width:100%;color:var(--accent);margin-top:8px}
+#logout{background:var(--tile)}
+#authError{color:var(--warning)}
+@media(max-width:780px){#profile{position:absolute;top:8px;right:14px;width:36px;height:36px}}
+
+#reviews:not(:empty){font-size:14px;color:var(--accent);margin:-12px 0 20px}
+
+#shops .best{box-shadow:inset 0 0 0 1px var(--green);background:color-mix(in srgb,var(--green) 8%,var(--panel))}
+#shops .best span{color:var(--green);font-weight:700;font-size:16px}
+#shops .best span small{display:block;color:inherit;font-size:11px;font-weight:500}
+#shops div small{font-size:12px}
+#modal>small{line-height:1.55}
+@media(max-width:420px){#shops a{padding:10px;font-size:14px}#shops span{font-size:12px}}
+
+#parts .row[hidden]{display:none}
+.driveBar{border-bottom:1px solid var(--line);padding:9px 16px 9px 74px;flex-wrap:wrap}
+
+@media(max-width:620px){.driveBar{padding-left:52px}}
+
+.driveBar,.step{display:flex;align-items:center;gap:14px}
+
+.step{border-radius:10px;background:var(--tile);gap:0}
+.step output{min-width:24px;text-align:center;font-weight:600}
+.step button{color:var(--accent);font-size:21px;padding:4px 11px;text-decoration:none}
+.step button:disabled{opacity:.35;cursor:default}
+#slots{font-size:14px;color:var(--muted)}
+#slots.overLimit{color:var(--warning);font-weight:600}
+
+@media(max-width:780px){header .brand{font-size:24px;gap:9px}.brand svg{width:34px;height:34px}}
+/* Рамки и свечение рисуются на отдельных слоях. */
+#presets button::after,.icon::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:var(--ring);opacity:0;transition:opacity var(--quick) ease
+}
+#presets button::after{background:radial-gradient(ellipse at 30% 100%,color-mix(in srgb,var(--glow) 15%,transparent),transparent 78%)}
+#presets button:is(:hover,:focus-visible)::after,#parts .row:is(:hover,:focus-within) .icon::after{opacity:1}
+#parts .row:is(:hover,:focus-within) .icon svg{transform:scale(1.06)}
+#total,#load,#minimum{font-variant-numeric:tabular-nums}
+.psuLine{position:relative}
+#powerBar{position:absolute;left:0;right:0;bottom:-8px;height:3px;overflow:hidden;border-radius:4px;background:var(--line)}
+#powerBar::before{content:"";display:block;height:100%;border-radius:inherit;background:var(--accent);transform-origin:left;transform:scaleX(var(--usage,0));transition:transform var(--power-time) ease-out}
+#editor form button{position:relative;overflow:hidden}
+#editor form button::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff50 50%,transparent 65%);transform:translateX(-100%)}
+#editor form button:enabled:hover::after{animation:saveShine var(--shine) ease-out}
+@keyframes saveShine{to{transform:translateX(100%)}}
+.top{position:relative;isolation:isolate;color:var(--white);background:#141c23;
+  font-size:12px;letter-spacing:1px;--period:var(--slow);--outline:#91a9b5}
+.top::before,.top::after,.maxAura{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  opacity:0;transition:opacity var(--fade) ease
+}
+.top::before{background:var(--fan-halo) right 9px center/115px 100% no-repeat,var(--balance-bg)}
+.top::after{background:var(--neon-halo) right 9px center/115px 100% no-repeat,var(--gaming-bg);box-shadow:var(--gaming-edge)}
+.top[data-level="balance"]{--period:var(--medium);--outline:#cbf1ff}
+.top[data-level="gaming"]{--period:1.35s;--outline:#9ffaff}
+.maxAura{
+  background:var(--violet-halo) right 9px center/115px 100% no-repeat,
+    radial-gradient(circle at 88% 18%,#df94ff55,#e5baff1c 47%,transparent 47.4%),var(--max-bg);
+  box-shadow:var(--max-edge)
+}
+.top[data-level="max"]{--period:var(--fast);--outline:#fce4ff}
+.top[data-level="balance"]::before,.top[data-level="gaming"]::after,.top[data-level="max"] .maxAura{opacity:1}
+.top svg{color:var(--outline);transform-origin:center}
+.top[data-level="max"] svg{animation:boost var(--pulse) ease-out}
+#total{position:relative}
+.top[data-level="max"] #total::after{
+  content:"";position:absolute;inset:-8px 30% -8px -12px;
+  background:var(--violet-halo);opacity:0;animation:priceGlow var(--pulse) ease-out
+}
+.fan{transform-box:fill-box;transform-origin:center;animation:spin var(--period) linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes boost{40%{transform:scale(1.06)}}
+@keyframes priceGlow{45%{opacity:.52}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+
+
+.filters,.filters label,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filters{margin:0 0 16px}
+.filters label{flex:none;color:var(--ink);font-size:15px;cursor:pointer}
+#compatible{width:18px;height:18px;accent-color:var(--accent);margin:0;cursor:pointer}
+#saved .savedRow{flex-wrap:wrap}
+.actions{gap:6px}
+#saved .actions button{font-size:14px;padding:10px}
+#saved .actions button:not(:first-child),#cancelEdit,#cancelAction{background:var(--tile);color:var(--accent)}
+#saved .actions button:last-child,#confirmAction.danger,#manageError{color:#ae3719;background:#fff0eb}
+#manageError:empty,#filterHint:empty{display:none}
+#cancelEdit,#cancelAction{width:100%;margin-top:8px}
+#manageHint{overflow-wrap:anywhere;margin:10px 0}
+#saved article:empty{display:none}
+@media(max-width:780px){.actions{width:100%}#saved .actions button{font-size:13px;padding:8px}}
+
+#caseInfo,#coolingInfo{display:block;font-size:12px;line-height:1.4;margin-top:3px;white-space:normal}
+
+#editor{position:relative}
+.hero-art{
+  position:absolute;top:-21px;right:0;width:calc(100% - 405px);max-width:680px;
+  height:109px;fill:var(--accent);opacity:.16;pointer-events:none
+}
+.hero-art .cut{fill:var(--canvas)}
+[data-theme=dark] .hero-art{opacity:.19}
+@media(max-width:720px){.hero-art{display:none}}
+
+.hero-art{overflow:hidden;mask-image:linear-gradient(transparent,#000 18% 82%,transparent)}
+@keyframes hero-fall{
+  0%{transform:translateY(-42px);opacity:0}
+  27%,73%{opacity:1}
+  100%{transform:translateY(174px);opacity:0}
+}
+@media(min-width:721px) and (prefers-reduced-motion:no-preference){
+  .hero-art .drift{animation:hero-fall var(--period) linear var(--phase) infinite}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art .drift{transform:translateY(var(--rest))}
+  .hero-art .alternate{display:none}
+}
+
+.sharing{display:grid;grid-template-columns:1fr 44px;gap:8px;margin-top:14px}
+.sharing button{display:flex;justify-content:center;align-items:center;gap:7px;background:var(--tile);color:var(--accent);font-size:14px;font-weight:600;padding:10px 5px;min-height:44px}
+.sharing button:hover{box-shadow:var(--ring)}
+#shareNote:not(:empty),#basis{display:block;margin-top:7px;line-height:1.45}
+#value{border-top:1px solid var(--line);margin-top:16px;padding-top:18px}
+#value>div:first-child{display:flex;justify-content:space-between;align-items:center}
+#score{font-variant-numeric:tabular-nums;color:var(--accent)}
+#tips{font-size:14px;line-height:1.4;margin:12px 0}
+#tips button{display:block;text-align:left;background:var(--tile);color:var(--ink);font-size:14px;padding:10px 12px;width:100%;margin-top:8px}
+#tips button:hover{box-shadow:var(--ring)}
+#tips strong{display:block;color:var(--accent);margin-bottom:3px}
+</style>
+<dialog>
+<button id="close" aria-label="Закрыть">×</button>
+<div id="modal"></div>
+</dialog>
+<header>
+<div>
+<b class="brand">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+<path fill="currentColor" fill-rule="evenodd" d="M16 0H48Q64 0 64 16V48Q64 64 48 64H16Q0 64 0 48V16Q0 0 16 0ZM19 12H54V22H24L19 27V38L24 43H54V53H19L8 42V23ZM26 27H55V35H45V40H36V35H26Z"/>
+</svg>CoreTools</b>
+
+<button id="main" class="active">Конфигуратор</button>
+<button id="list">Мои сборки</button>
+<button id="compare">Сравнение</button>
+<button id="theme"></button>
+</div>
+</header>
+<main>
+<section id="editor">
+<h1>Соберите свой ПК</h1>
+<svg class="hero-art" viewBox="0 0 680 132" aria-hidden="true" focusable="false">
+  <defs>
+    <rect id="art-tile" width="64" height="64" rx="15"/>
+    <path id="art-blade" d="M32 24C24 17 26 6 32 6Q42 6 47 11Q38 14 37 25Z"/>
+    <g id="art-fan">
+      <circle cx="32" cy="32" r="5"/>
+      <use href="#art-blade"/><use href="#art-blade" transform="rotate(72 32 32)"/>
+      <use href="#art-blade" transform="rotate(144 32 32)"/><use href="#art-blade" transform="rotate(216 32 32)"/>
+      <use href="#art-blade" transform="rotate(288 32 32)"/>
+    </g>
+  </defs>
+  <g class="drift" style="--period:29s;--phase:-14s;--rest:32px">
+    <g transform="translate(47 0) rotate(-14) scale(0.78) translate(-32 -32)">
+      <use href="#art-tile"/>
+    <path class="cut" transform="rotate(-45 32 32)" fill-rule="evenodd" d="M22 13Q22 4 32 4T42 13V27L39 31H42V36H35V49L37 55V61H27V55L29 49V36H22V31H25L22 27ZM27 12V26H30V12ZM34 12V26H37V12Z"/>
+    </g>
+  </g>
+  <g class="drift" style="--period:35s;--phase:-24s;--rest:76px">
+    <g transform="translate(139 0) rotate(15) scale(0.68) translate(-32 -32)">
+      <use href="#art-tile"/><path class="cut" fill-rule="evenodd" d="M11 18h42v27H11zM15 22v13h6V22zm9 0v13h6V22zm9 0v13h6V22zm9 0v13h6V22zM15 39v3h15v-3zm19 0v3h15v-3z"/>
+    </g>
+  </g>
+  <g class="drift" style="--period:31s;--phase:-13s;--rest:47px">
+    <g transform="translate(229 0) rotate(10) scale(0.88) translate(-32 -32)">
+      <use href="#art-tile"/>
+    <g class="cut" stroke="var(--canvas)" stroke-width="5">
+      <path d="M22 7v50M32 7v50M42 7v50M7 22h50M7 32h50M7 42h50"/>
+      <rect x="16" y="16" width="32" height="32" rx="4"/>
+    </g>
+    <rect x="21" y="21" width="22" height="22" rx="3"/><rect class="cut" x="25" y="25" width="14" height="14" rx="2"/>
+    </g>
+  </g>
+  <g class="drift" style="--period:37s;--phase:-20s;--rest:19px">
+    <g transform="translate(322 0) rotate(-9) scale(0.71) translate(-32 -32)">
+      <use href="#art-tile"/>
+    <path class="cut" d="M22 11a23 23 0 1 0 20 0v12a13 13 0 1 1-20 0ZM28 6h8v24h-8z"/>
+    </g>
+  </g>
+  <g class="drift" style="--period:32s;--phase:-18s;--rest:66px">
+    <g transform="translate(418 0) rotate(12) scale(0.94) translate(-32 -32)">
+      <use href="#art-tile"/><use href="#art-fan" class="cut"/>
+    </g>
+  </g>
+  <g class="drift" style="--period:36s;--phase:-14s;--rest:32px">
+    <g transform="translate(509 0) rotate(-12) scale(0.72) translate(-32 -32)">
+      <use href="#art-tile"/><path class="cut" fill-rule="evenodd" d="M20 7h24v50H20zM24 13v13h16V13zm0 17v3h16v-3zm8 10a6 6 0 1 0 .1 0z"/>
+    </g>
+  </g>
+  <g class="drift" style="--period:30s;--phase:-17s;--rest:58px">
+    <g transform="translate(614 0) rotate(-10) scale(0.92) translate(-49 -27)">
+      <rect width="99" height="54" rx="13"/>
+    <g class="cut"><path d="M8 9h8v36h-4V13H8zM21 45h43v4H21z"/>
+      <use href="#art-fan" transform="translate(17 7) scale(.56)"/>
+      <use href="#art-fan" transform="translate(53 7) scale(.56)"/>
+    </g>
+    </g>
+  </g>
+  <g class="drift alternate" style="--period:29s;--phase:-28.5s;--rest:32px">
+    <g transform="translate(47 0) rotate(14) scale(0.78) translate(-32 -32)">
+      <use href="#art-tile"/><path class="cut" fill-rule="evenodd" d="M9 12h46v33H9zM14 17v23h36V17zM29 45h6v5h9v4H20v-4h9z"/>
+    </g>
+  </g>
+  <g class="drift alternate" style="--period:35s;--phase:-41.5s;--rest:76px">
+    <g transform="translate(139 0) rotate(-15) scale(0.68) translate(-32 -32)">
+      <use href="#art-tile"/><path class="cut" fill-rule="evenodd" d="M13 21h38v22H13zM18 26v12h11V26zm15 0v12h11V26zM7 25h4v14H7zM53 29h4v6h-4z"/>
+    </g>
+  </g>
+  <g class="drift alternate" style="--period:31s;--phase:-28.5s;--rest:47px">
+    <g transform="translate(229 0) rotate(-10) scale(0.88) translate(-32 -32)">
+      <use href="#art-tile"/><path class="cut" fill-rule="evenodd" d="M13 9h38v46H13zM18 14v18h18V14zm22 0v20h3V14zm5 0v20h2V14zM18 37v4h28v-4zm0 8v4h18v-4z"/>
+    </g>
+  </g>
+  <g class="drift alternate" style="--period:37s;--phase:-38.5s;--rest:19px">
+    <g transform="translate(322 0) rotate(9) scale(0.71) translate(-32 -32)">
+      <use href="#art-tile"/><path class="cut" fill-rule="evenodd" d="M20 11h7v12h10V11h7v12h5v8q0 12-13 15v9h-8v-9q-13-3-13-15v-8h5z"/>
+    </g>
+  </g>
+  <g class="drift alternate" style="--period:32s;--phase:-34s;--rest:66px">
+    <g transform="translate(418 0) rotate(-12) scale(0.94) translate(-32 -32)">
+      <use href="#art-tile"/><path class="cut" fill-rule="evenodd" d="M32 7q18 0 18 19v12q0 19-18 19T14 38V26Q14 7 32 7ZM29 14v13h6V14z"/>
+    </g>
+  </g>
+  <g class="drift alternate" style="--period:36s;--phase:-32s;--rest:32px">
+    <g transform="translate(509 0) rotate(12) scale(0.72) translate(-32 -32)">
+      <use href="#art-tile"/><path class="cut" fill-rule="evenodd" d="M9 22a23 23 0 0 1 46 0v18a9 9 0 0 1-9 9h-5V28h8v-5a17 17 0 0 0-34 0v5h8v21h-5a9 9 0 0 1-9-9z"/>
+    </g>
+  </g>
+  <g class="drift alternate" style="--period:30s;--phase:-32s;--rest:58px">
+    <g transform="translate(614 0) rotate(10) scale(0.92) translate(-32 -32)">
+      <use href="#art-tile"/><path class="cut" fill-rule="evenodd" d="M10 15h44v34H10zM15 20v24h34V20zM19 25l4-3 9 10-9 10-4-3 7-7zM33 36h12v5H33z"/>
+    </g>
+  </g>
+</svg>
+<h3>Варианты готовых сборок</h3>
+<div id="presets">
+<button>Старт<small>Учёба, работа и лёгкие игры</small></button>
+<button>Баланс<small>Работа и современные игры</small></button>
+<button>Гейминг<small>Игры в 1440p и стримы</small></button>
+<button>Максимум<small>Тяжёлые игры и монтаж</small></button>
+</div>
+<div class="filters">
+<label>
+<input id="compatible" disabled type="checkbox"> Только совместимые</label>
+<small id="filterHint" role="status"></small>
+</div>
+<div class="layout">
+<article id="parts">
+</article>
+<aside>
+<div class="top"><span class="maxAura" aria-hidden="true"></span>СТОИМОСТЬ СБОРКИ<svg viewBox="0 0 90 90" width="85" fill="none" color="#BFD8E3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-label="Системный блок">
+<path d="M13 16 48 5 77 10 77 68 42 85 13 78Z M13 16 42 21 77 10 M42 21V85" fill="#bfd8e3" fill-opacity=".08"/>
+<defs>
+<g id="rotor">
+<circle r="8"/>
+<path fill="currentColor" stroke="none" transform="rotate(0)" d="M0 -2Q-4 -5 0 -6.5Q3 -7 4 -5Q1 -4 1 -2Z"/>
+<path fill="currentColor" stroke="none" transform="rotate(72)" d="M0 -2Q-4 -5 0 -6.5Q3 -7 4 -5Q1 -4 1 -2Z"/>
+<path fill="currentColor" stroke="none" transform="rotate(144)" d="M0 -2Q-4 -5 0 -6.5Q3 -7 4 -5Q1 -4 1 -2Z"/>
+<path fill="currentColor" stroke="none" transform="rotate(216)" d="M0 -2Q-4 -5 0 -6.5Q3 -7 4 -5Q1 -4 1 -2Z"/>
+<path fill="currentColor" stroke="none" transform="rotate(288)" d="M0 -2Q-4 -5 0 -6.5Q3 -7 4 -5Q1 -4 1 -2Z"/>
+<circle r="1" fill="currentColor"/>
+</g>
+</defs>
+<g transform="translate(27.5 31) skewY(10)">
+<g class="fan">
+<use href="#rotor"/>
+</g>
+</g>
+<g transform="translate(27.5 50) skewY(10)">
+<g class="fan">
+<use href="#rotor"/>
+</g>
+</g>
+<g transform="translate(27.5 69) skewY(10)">
+<g class="fan">
+<use href="#rotor"/>
+</g>
+</g>
+</svg>
+<strong id="total">…</strong>
+<small>Цены каталога</small></div>
+<div class="body">
+<div id="status" role="status"></div>
+<p>Потребление <b id="load">
+</b></p>
+<p class="psuLine">Блок питания от <b id="minimum">
+</b>
+<span id="powerBar" role="meter" aria-label="Нагрузка на блок питания" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+</span></p>
+<button id="perf"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:6px"><path fill-rule="evenodd" d="M12 22a8.4 8.4 0 0 1-8.4-8.4c0-2.7 1.3-5.3 3.6-7.5-.1 2.4.5 3.6 1.4 4.3C12 7.5 12 4 11.4 1.3c5.1 2.6 9 7.1 9 12.3A8.4 8.4 0 0 1 12 22Zm0-2a3.7 3.7 0 0 0 3.7-3.7c0-1.9-1.1-3.6-2.8-5.1-.1 2.8-4.4 3.8-4.4 6.1 0 1.6 1.6 2.7 3.5 2.7Z"/></svg>Производительность ↗</button>
+<details>
+<summary>Как мы считаем?</summary>К мощности CPU, GPU и охлаждения добавляем 80 Вт на остальные детали с первым диском, ещё 5 Вт за второй SSD или 10 Вт за второй HDD и запас 25%. Округляем вверх до 50 Вт. Проверяем количество слотов M.2, сокет, тип памяти и мощность БП. Зазоры у памяти, разъёмы и BIOS нужно проверить отдельно.</details>
+<div class="sharing">
+<button id="share" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M7 12l-2 2a4 4 0 0 0 6 6l4-4M17 12l2-2a4 4 0 0 0-6-6l-4 4"/></svg>Скопировать ссылку</button>
+<button id="export" disabled title="Скачать список в TXT" aria-label="Скачать список в TXT"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
+</div>
+<small id="shareNote" role="status"></small>
+<input id="copyLink" readonly hidden aria-label="Ссылка на сборку">
+<small style="display:block;margin-top:12px">Демоверсия · Сохранение в этом браузере</small><form novalidate>
+<input aria-label="Название сборки" required maxlength="36" placeholder="Название сборки">
+<button disabled>Сохранить сборку</button>
+</form>
+<button id="cancelEdit" hidden>Сохранить под новым именем</button>
+<small id="msg" role="status"></small>
+<section id="value">
+<div><strong>Цена и качество</strong><b id="score">—</b></div>
+<small id="basis"></small>
+<div id="tips"></div>
+<details><summary>Как получена оценка?</summary>Сравниваем игровой индекс на рубль с лучшим результатом четырёх готовых сборок. Максимум — 10 баллов. Это ориентир для игр по ценам каталога. Шум, надёжность и объём дисков в оценку не входят. Каждая замена рассчитана отдельно.</details>
+</section>
+</div>
+</aside></div>
+</section>
+<section hidden id="saved">
+<h1>Мои сборки</h1>
+<p>Сборки этой демоверсии хранятся только в текущем браузере.</p>
+<article>
+</article>
+</section>
+<section hidden id="duel">
+<h1>Сравнение сборок</h1>
+<p>Сопоставьте свой вариант с готовыми примерами или сохранёнными сборками.</p>
+<article id="versus">
+</article>
+</section>
+</main>
+
+<dialog id="manage" aria-labelledby="manageTitle">
+<h2 id="manageTitle"></h2>
+<p id="manageHint"></p>
+<form>
+<input id="newName" maxlength="36" aria-label="Название">
+<button id="confirmAction"></button>
+</form>
+<button id="cancelAction">Отмена</button>
+<div id="manageError" role="alert"></div>
+</dialog>
+<script type="module">const models={"cpu":[{"name":"AMD Ryzen 5 5600","price":10899,"source":"https://www.dns-shop.ru/product/6d7a8c58afebed20/processor-amd-ryzen-5-5600-oem/","socket":"AM4","w":65,"score":57,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/processor-amd-ryzen-5-5600-am4-oem-100-000000927-1970792/","price":10990,"rating":4.9,"reviews":278}}},{"name":"AMD Ryzen 5 7500F","price":12799,"source":"https://www.dns-shop.ru/product/d4bde9994d11ed20/processor-amd-ryzen-5-7500f-oem/","socket":"AM5","w":65,"score":76,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/processor-amd-ryzen-5-7500f-am5-oem-100-000000597-2005596/","price":12990,"rating":4.9,"reviews":55}}},{"name":"Intel Core i5-12400F","price":13499,"source":"https://www.dns-shop.ru/product/0a2114a7fcc9ed20/processor-intel-core-i5-12400f-oem/","socket":"LGA1700","w":117,"score":59,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/processor-intel-core-i5-12400f-lga-1700-oem-cm8071504555318-srl4w-1862724/","price":11990,"rating":5,"reviews":245}}},{"name":"AMD Ryzen 7 7800X3D","price":27999,"source":"https://www.dns-shop.ru/product/3ecad0b7a46fed20/processor-amd-ryzen-7-7800x3d-oem/","socket":"AM5","w":120,"score":100,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/processor-amd-ryzen-7-7800x3d-am5-oem-100-000000910-1982217/","price":27990,"rating":4.9,"reviews":96}}},{"name":"AMD Ryzen 5 5500","price":8799,"source":"https://www.dns-shop.ru/product/2779e1d6afeced20/processor-amd-ryzen-5-5500-oem/","socket":"AM4","w":65,"score":46,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/processor-amd-ryzen-5-5500-am4-oem-100-000000457-1901493/","price":9390,"rating":4.9,"reviews":191}}},{"name":"Intel Core i5-14400F","price":13899,"source":"https://www.dns-shop.ru/product/7ab0ea13a2e9ed20/processor-intel-core-i5-14400f-oem/","socket":"LGA1700","w":148,"score":69,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/processor-intel-core-i5-14400f-lga-1700-oem-cm8071505093011-srn3r-2004114/","price":13990,"rating":4.9,"reviews":102}}},{"name":"AMD Ryzen 5 9600X","price":17499,"source":"https://www.dns-shop.ru/product/89737ee324a6d9cb/processor-amd-ryzen-5-9600x-oem/","socket":"AM5","w":65,"score":85,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/processor-amd-ryzen-5-9600x-am5-100-000001405-3-9ghz-amd-radeon-oem-2052992/","price":17990,"rating":4.9,"reviews":17}}}],"board":[{"name":"GIGABYTE B550M DS3H R2","price":8599,"source":"https://www.dns-shop.ru/product/910774492584d0a4/materinskaa-plata-gigabyte-b550m-ds3h-r2/","socket":"AM4","ram":"DDR4","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/materinskaya-plata-gigabyte-b550m-ds3h-r2-soc-am4-amd-b550-4xddr4-matx-2089998/","price":8220,"rating":4.9,"reviews":13}},"m2":2,"format":"Micro-ATX"},{"name":"GIGABYTE B650M K","price":10999,"source":"https://www.dns-shop.ru/product/c813e209196ced20/materinskaa-plata-gigabyte-b650m-k/","socket":"AM5","ram":"DDR5","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/materinskaya-plata-gigabyte-b650m-k-socketam5-amd-b650-4xddr5-matx-ac-1914011/","price":null,"rating":5,"reviews":2}},"m2":2,"format":"Micro-ATX"},{"name":"MSI PRO B760M-P DDR4","price":8499,"source":"https://www.dns-shop.ru/product/f56fc70e81d0ed20/materinskaa-plata-msi-pro-b760m-p-ddr4/","socket":"LGA1700","ram":"DDR4","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/materinskaya-plata-msi-pro-b760m-p-ddr4-lga-1700-intel-b760-matx-ret-1907541/","price":9510,"rating":4.9,"reviews":11}},"m2":2,"format":"Micro-ATX"},{"name":"GIGABYTE B850 GAMING WF6","price":14199,"source":"https://www.dns-shop.ru/product/d9d2506a05fed21a/materinskaa-plata-gigabyte-b850-gaming-wf6/","socket":"AM5","ram":"DDR5","m2":3,"format":"ATX"},{"name":"MSI PRO B650-S WIFI","price":13999,"source":"https://www.dns-shop.ru/product/7d98e5645604ed20/materinskaa-plata-msi-pro-b650-s-wifi/","socket":"AM5","ram":"DDR5","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/materinskaya-plata-msi-pro-b650-s-wifi-socketam5-amd-b650-4xddr5-atx-a-2020077/","price":null,"rating":4.8,"reviews":4}},"m2":2,"format":"ATX"},{"name":"ASRock B850 Riptide WiFi","price":19999,"source":"https://www.dns-shop.ru/product/34adcba6086bd21a/materinskaa-plata-asrock-b850-riptide-wifi/","socket":"AM5","ram":"DDR5","m2":4,"format":"ATX"},{"name":"MSI X870E GAMING PLUS WIFI","price":27499,"source":"https://www.dns-shop.ru/product/ec052bf839e9d0a4/materinskaa-plata-msi-x870e-gaming-plus-wifi/","socket":"AM5","ram":"DDR5","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/materinskaya-plata-msi-x870e-gaming-plus-wifi-socketam5-amd-x870-atx-a-2111918/","price":26300,"rating":5,"reviews":1}},"m2":3,"format":"ATX"},{"name":"GIGABYTE A520M K V2","price":5299,"source":"https://www.dns-shop.ru/product/e21ad95a9626ed20/materinskaa-plata-gigabyte-a520m-k-v2/","socket":"AM4","ram":"DDR4","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/materinskaya-plata-gigabyte-a520m-k-v2-socketam4-amd-a520-matx-ret-1901201/","price":4670,"rating":4.8,"reviews":34},"М.Видео":{"price":7858,"rating":5,"reviews":26,"url":"https://www.mvideo.ru/products/400630422"}},"m2":1,"format":"Micro-ATX"},{"name":"Gigabyte B760 GAMING X D4 GEN5","price":13999,"source":"https://www.dns-shop.ru/product/235f8bc15682d21a/materinskaa-plata-gigabyte-b760-gaming-x-d4-gen5/","socket":"LGA1700","ram":"DDR4","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/materinskaya-plata-gigabyte-b760-gaming-x-d4-gen5-soc-1700-intel-b760-2121241/","price":null,"rating":5,"reviews":61}},"m2":3,"format":"ATX"},{"name":"MSI B760 GAMING PLUS WIFI","price":9999,"source":"https://www.dns-shop.ru/product/b53ec787e255ed20/materinskaa-plata-msi-b760-gaming-plus-wifi/","socket":"LGA1700","ram":"DDR5","m2":2,"format":"ATX"},{"name":"ASUS TUF GAMING B850M-PLUS","price":19499,"source":"https://www.dns-shop.ru/product/beb853f725c79944/materinskaa-plata-asus-tuf-gaming-b850m-plus/","socket":"AM5","ram":"DDR5","m2":3,"format":"Micro-ATX"}],"ram":[{"name":"ADATA XPG GAMMIX D35 16 ГБ · 3200","price":14599,"source":"https://www.dns-shop.ru/product/721584e3162ded20/operativnaa-pamat-ddr4-udimm-adata-xpg-gammix-d35-ax4u32008g16a-dtbkd35-16-gb/","ram":"DDR4","gb":16},{"name":"G.Skill Aegis 32 ГБ · 3200","price":24699,"source":"https://www.dns-shop.ru/product/90af6f65c774ed20/operativnaa-pamat-gskill-aegis-f4-3200c16d-32gis-32-gb/","ram":"DDR4","gb":32},{"name":"ADATA XPG Lancer Blade 32 ГБ · 5600","price":51999,"source":"https://www.dns-shop.ru/product/66c8c7c94231ed20/operativnaa-pamat-ddr5-udimm-adata-xpg-lancer-blade-ax5u5600c4616g-dtlabbk-32-gb/","ram":"DDR5","gb":32},{"name":"Kingston FURY Beast Black 8 ГБ · 3200","price":9499,"source":"https://www.dns-shop.ru/product/3c658e92f990ed20/operativnaa-pamat-ddr4-udimm-kingston-fury-beast-black-kf432c16bb8-8-gb/","ram":"DDR4","gb":8,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/operativnaya-pamyat-kingston-fury-beast-black-kf432c16bb-8-ddr4-1x-8gb-1560197/","price":9990,"rating":5,"reviews":81}}},{"name":"ADATA XPG Lancer Blade 32 ГБ · 6000","price":60499,"source":"https://www.dns-shop.ru/product/bee7ed0131b5ed20/operativnaa-pamat-ddr5-udimm-adata-xpg-lancer-blade-ax5u6000c3016g-dtlabbk-32-gb/","ram":"DDR5","gb":32},{"name":"Kingston FURY Beast Black 16 ГБ · 3200","price":18999,"source":"https://www.dns-shop.ru/product/bb6fb3a7fad5ed20/operativnaa-pamat-ddr4-udimm-kingston-fury-beast-black-kf432c16bbk216-16-gb/","ram":"DDR4","gb":16},{"name":"Netac Basic 8 ГБ · 3200","price":6099,"source":"https://www.dns-shop.ru/product/1767f977960f2ff4/operativnaa-pamat-ddr4-udimm-netac-basic-ntbsd4p32sp-08-8-gb/","ram":"DDR4","gb":8},{"name":"ADATA XPG Lancer Blade RGB 32 ГБ · 6000","price":61299,"source":"https://www.dns-shop.ru/product/afbf47af3f81d9cb/operativnaa-pamat-ddr5-udimm-adata-xpg-lancer-blade-rgb-ax5u6000c3616g-dtlabrbk-32-gb/","ram":"DDR5","gb":32}],"gpu":[{"name":"MSI GeForce RTX 5060 VENTUS 2X OC","price":70999,"source":"https://www.dns-shop.ru/product/1ae78cdd169ed9cb/videokarta-msi-geforce-rtx-5060-ventus-2x-oc-rtx-5060-8g-ventus-2x-oc/","w":145,"score":47,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/videokarta-msi-pci-e-5-0-rtx-5060-8g-ventus-2x-oc-nv-rtx5060-8gb-256bi-2097884/","price":null,"rating":4.4,"reviews":5}},"length":197},{"name":"Palit GeForce RTX 5060 Ti Dual","price":75999,"source":"https://www.dns-shop.ru/product/98cba08705f4d9cb/videokarta-palit-geforce-rtx-5060-ti-dual-ne7506t019p1-gb2062d/","w":180,"score":56,"length":262.1},{"name":"Palit GeForce RTX 5080 GamingPro V1","price":124999,"source":"https://www.dns-shop.ru/product/b9e214922afad9cb/videokarta-palit-geforce-rtx-5080-gamingpro-v1-ne75080019t2-gb2031y/","w":360,"score":100,"length":331.9},{"name":"Palit GeForce RTX 5070 Infinity 3","price":144999,"source":"https://www.dns-shop.ru/product/b58aaa7e00a9d582/videokarta-palit-geforce-rtx-5070-infinity-3-ne75070019k9-gb2050s/","w":250,"score":72,"offers":{"М.Видео":{"price":110999,"url":"https://www.mvideo.ru/products/400535385/specification"}},"length":291.9},{"name":"Acer AMD Radeon RX 9070 Predator BiFrost OC","price":64999,"source":"https://www.dns-shop.ru/product/b55849207ef3d582/videokarta-acer-amd-radeon-rx-9070-predator-bifrost-oc-dpz4gwwp01/","w":220,"score":75,"length":297},{"name":"GIGABYTE GeForce RTX 5070 WINDFORCE OC SFF","price":149999,"source":"https://www.dns-shop.ru/product/3e9973b9d4b9d582/videokarta-gigabyte-geforce-rtx-5070-windforce-oc-sff-gv-n5070wf3oc-12gd/","w":250,"score":72,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/videokarta-gigabyte-pci-e-gv-n5070wf3oc-12gd-1-0-nv-rtx5070-12gb-192bi-2086893/","price":129790,"rating":5,"reviews":22}},"length":282},{"name":"Palit GeForce RTX 5070 GamingPro","price":154999,"source":"https://www.dns-shop.ru/product/db789f5be780d582/videokarta-palit-geforce-rtx-5070-gamingpro-ne75070019k9-gb2050a/","w":250,"score":72,"length":331.9},{"name":"GIGABYTE RTX 3050 WINDFORCE V2 OC 6 ГБ","price":33999,"source":"https://www.dns-shop.ru/product/377909ebf813d582/videokarta-gigabyte-geforce-rtx-3050-windforce-v2-oc-gv-n3050wf2ocv2-6gd/","w":70,"score":20,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/videokarta-gigabyte-pci-e-4-0-gv-n3050wf2ocv2-6gd-nv-rtx3050-6gb-96bit-2074620/","price":31070,"rating":4.8,"reviews":12}},"length":191}],"ssd":[{"name":"512 ГБ 2.5\" SATA ADATA SU650","price":6299,"source":"https://www.dns-shop.ru/product/df4c99bd433f1b80/512-gb-25-sata-nakopitel-adata-su650-asu650ss-512gt-r/","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/ssd-nakopitel-a-data-ultimate-su650-asu650ss-512gt-r-512gb-2-5-sata-ii-1840521/","price":6290,"rating":4.7,"reviews":495}},"bus":"SATA"},{"name":"1000 ГБ M.2 NVMe ADATA XPG GAMMIX S60","price":14899,"source":"https://www.dns-shop.ru/product/c154b28dd058ed20/1000-gb-m2-nvme-nakopitel-adata-xpg-gammix-s60-agammixs60-1t-cs/","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/nakopitel-ssd-a-data-pcie-4-0-x4-1tb-agammixs60-1t-cs-xpg-gammix-s60-m-2045163/","price":15990,"rating":4.7,"reviews":15}},"bus":"M.2"},{"name":"2000 ГБ M.2 NVMe Kingston NV3","price":22299,"source":"https://www.dns-shop.ru/product/8287693f90dad582/2000-gb-m2-nvme-nakopitel-kingston-nv3-snv3s2000g/","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/nakopitel-ssd-kingston-pcie-4-0-x4-2tb-snv3s-2000g-nv3-m-2-2280-2054928/","price":27990,"rating":4.9,"reviews":234}},"bus":"M.2"},{"name":"1024 ГБ M.2 NVMe Kingston KC3000","price":24199,"source":"https://www.dns-shop.ru/product/d843b8c700d5ed20/1024-gb-m2-nvme-nakopitel-kingston-kc3000-skc3000s1024g/","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/ssd-nakopitel-kingston-kc3000-skc3000s-1024g-1tb-m-2-2280-pcie-4-0-x4-1626492/","price":null,"rating":5,"reviews":81}},"bus":"M.2"},{"name":"1000 ГБ M.2 NVMe ADATA LEGEND 900 PRO","price":17899,"source":"https://www.dns-shop.ru/product/08696e4641ced9cb/1000-gb-m2-nvme-nakopitel-adata-legend-900-pro-sleg-900p-1tcs/","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/nakopitel-ssd-a-data-pcie-4-0-x4-1tb-sleg-900p-1tcs-legend-900-pro-m-2-2101465/","price":17990,"rating":5,"reviews":8}},"bus":"M.2"},{"name":"1000 ГБ M.2 NVMe Apacer AS2280Q4X","price":15499,"source":"https://www.dns-shop.ru/product/cad51dda4ca6d582/1000-gb-m2-nvme-nakopitel-apacer-as2280q4x-ap1tbas2280q4x-1/","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/nakopitel-ssd-apacer-pcie-4-0-x4-1tb-ap1tbas2280q4x-1-as2280q4-m-2-228-2032959/","price":18220,"rating":null,"reviews":null}},"bus":"M.2"},{"name":"512 ГБ 2.5\" SATA Apacer AS350 PANTHER","price":7099,"source":"https://www.dns-shop.ru/product/a38a88c6fd28d9cb/512-gb-25-sata-nakopitel-apacer-as350-panther-ap512gas350-1/","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/ssd-nakopitel-apacer-as350-panther-512gb-2-5-sata-iii-sata-rtl-ap512ga-2000548/","price":6740,"rating":5,"reviews":4}},"bus":"SATA"},{"name":"1000 ГБ M.2 NVMe Kingston NV3","price":14999,"source":"https://www.dns-shop.ru/product/fe0d78e690d9d582/1000-gb-m2-nvme-nakopitel-kingston-nv3-snv3s1000g/","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/nakopitel-ssd-kingston-pcie-4-0-x4-1tb-snv3s-1000g-nv3-m-2-2280-2054925/","price":15990,"rating":4.9,"reviews":234}},"bus":"M.2"},{"name":"512 ГБ M.2 NVMe ADATA LEGEND 900","price":9999,"source":"https://www.dns-shop.ru/product/41ea775f277ced20/512-gb-m2-nvme-nakopitel-adata-legend-900-sleg-900-512gcs/","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/ssd-nakopitel-a-data-legend-900-sleg-900-512gcs-512gb-m-2-2280-pcie-4-1988136/","price":10990,"rating":4.8,"reviews":53}},"bus":"M.2"},{"name":"1000 ГБ M.2 NVMe ADATA LEGEND 960","price":18499,"source":"https://www.dns-shop.ru/product/6351062f439ced20/1000-gb-m2-nvme-nakopitel-adata-legend-960-aleg-960-1tcs/","offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/ssd-nakopitel-a-data-legend-960-aleg-960-1tcs-1tb-m-2-2280-pcie-4-0-x4-1883508/","price":null,"rating":4.8,"reviews":38}},"bus":"M.2"},{"name":"1 ТБ Seagate BarraCuda ST1000DM014","type":"HDD","price":14990,"offers":{"Ситилинк":{"price":14990,"rating":5,"reviews":10,"url":"https://www.citilink.ru/product/zhestkii-disk-seagate-barracuda-st1000dm014-1tb-hdd-sata-iii-3-5-1998916/"}},"bus":"SATA","source":"https://www.dns-shop.ru/product/e5c434b640b2ed20/1-tb-zestkij-disk-seagate-barracuda-st1000dm014/"},{"name":"2 ТБ Seagate BarraCuda ST2000DM008","type":"HDD","price":14990,"offers":{"Ситилинк":{"price":14990,"rating":4.5,"reviews":74,"url":"https://www.citilink.ru/product/zhestkii-disk-seagate-barracuda-st2000dm008-2tb-hdd-sata-iii-3-5-1187869/"}},"bus":"SATA","source":"https://www.dns-shop.ru/product/7aec9755895d3330/2-tb-zestkij-disk-seagate-barracuda-st2000dm008/"},{"name":"2 ТБ Seagate BarraCuda ST2000DM005","type":"HDD","price":15990,"offers":{"Ситилинк":{"price":15990,"rating":4.5,"reviews":13,"url":"https://www.citilink.ru/product/zhestkii-disk-seagate-barracuda-st2000dm005-2tb-hdd-sata-iii-3-5-1878709/"}},"bus":"SATA","source":"https://www.dns-shop.ru/product/ceda4f734d19ed20/2-tb-zestkij-disk-seagate-barracuda-st2000dm005/"}],"psu":[{"name":"DEEPCOOL PF500","price":3499,"source":"https://www.dns-shop.ru/product/fa588d8cfa5bd763/blok-pitania-deepcool-pf500-r-pf500d-ha0b-eu-cernyj/","power":500,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/blok-pitaniya-deepcool-atx-500w-pf500-v2-80-plus-white-20-4pin-apfc-12-2053094/","price":null,"rating":4.8,"reviews":308}}},{"name":"Cougar GST 650W","price":6299,"source":"https://www.dns-shop.ru/product/566d6a4bed8bd21a/blok-pitania-cougar-gst-650w-gms650-cernyj/","power":650},{"name":"Cougar GST 750W","price":7199,"source":"https://www.dns-shop.ru/product/5b1ba468ed8bd21a/blok-pitania-cougar-gst-750w-gms750-cernyj/","power":750},{"name":"1STPLAYER NGDP Gold 850W","price":9199,"source":"https://www.dns-shop.ru/product/281b8e5b8675787a/blok-pitania-1stplayer-ngdp-gold-850w-ha-850ba4-cernyj/","power":850},{"name":"DEEPCOOL GamerStorm PQ1000G","price":10299,"source":"https://www.dns-shop.ru/product/5f80250b5d45d9cb/blok-pitania-deepcool-gamerstorm-pq1000g-r-pqa00g-fd0b-wgeu-v1-cernyj/","power":1000},{"name":"Cougar Atlas 650","price":4099,"source":"https://www.dns-shop.ru/product/384c84601dd4ed20/blok-pitania-cougar-atlas-650-cgr-ba-650-cernyj/","power":650},{"name":"Cougar GEC 750","price":5599,"source":"https://www.dns-shop.ru/product/d09be119f4d1c823/blok-pitania-cougar-gec-750-31gc0750001p-cernyj/","power":750},{"name":"DEEPCOOL PF650","price":4199,"source":"https://www.dns-shop.ru/product/759476c1fa5ed763/blok-pitania-deepcool-pf650-r-pf650d-ha0b-eu-cernyj/","power":650,"offers":{"Ситилинк":{"url":"https://www.citilink.ru/product/blok-pitaniya-deepcool-atx-650w-pf650-80-white-20-4pin-apfc-120mm-fan-2091601/","price":3980,"rating":4.8,"reviews":308}}},{"name":"Ocypus Iota P850","price":9099,"source":"https://www.dns-shop.ru/product/3b4e4a00edb9d582/blok-pitania-ocypus-iota-p850-iota-p850-g1ffbk024x-eu-cernyj/","power":850}],"cooler":[{"name":"Своё охлаждение","price":0,"w":0},{"name":"DeepCool AG200","price":1390,"capacity":100,"w":2,"source":"https://www.dns-shop.ru/product/403ba4c51d22ed20/kuler-dla-processora-deepcool-ag200-r-ag200-bknnmn-g-cernyj/","estimated":true,"height":133},{"name":"DeepCool AK400","price":2690,"capacity":220,"w":3,"source":"https://www.dns-shop.ru/product/ef120e526912ed20/kuler-dla-processora-deepcool-ak400-r-ak400-bknnmn-g-1-cernyj/","estimated":true,"height":155},{"name":"DeepCool LE520","price":6290,"capacity":220,"w":10,"source":"https://www.dns-shop.ru/product/79e0c1e2e3f8ed20/sistema-ohlazdenia-deepcool-le520-cernaa/","radiator":240,"estimated":true},{"name":"DeepCool LE720","price":8490,"capacity":250,"w":14,"source":"https://www.dns-shop.ru/product/fd669044e3f7ed20/sistema-ohlazdenia-deepcool-le720-cernaa/","radiator":360,"estimated":true}],"case":[{"name":"Свой корпус","price":0},{"name":"DeepCool MATREXX 30","price":3190,"estimated":true,"source":"https://www.dns-shop.ru/product/542050e0358e3332/korpus-deepcool-matrexx-30-dp-matx-matrexx30-cernyj/","formats":["Micro-ATX"],"maxGpu":250,"maxHeight":151,"top":[],"front":[],"frontGpu":0},{"name":"DeepCool CC360 ARGB","price":4790,"estimated":true,"source":"https://www.dns-shop.ru/product/4e2ab380df16ed20/korpus-deepcool-cc360-argb-r-cc360-bkapm3-g-1-cernyj/","formats":["Micro-ATX"],"maxGpu":378,"maxHeight":165,"top":[240],"front":[240,360],"frontGpu":320},{"name":"DeepCool CH510","price":6390,"estimated":true,"source":"https://www.dns-shop.ru/product/d924a9c0f12eed20/korpus-deepcool-ch510-r-ch510-bknne1-g-1-cernyj/","formats":["ATX","Micro-ATX"],"maxGpu":380,"maxHeight":175,"top":[240,360],"front":[240,360],"frontGpu":0},{"name":"DeepCool CH560","price":8290,"estimated":true,"source":"https://www.dns-shop.ru/product/92e705ed050eed20/korpus-deepcool-ch560-r-ch560-bkape4-g-1-cernyj/","formats":["ATX","Micro-ATX"],"maxGpu":380,"maxHeight":175,"top":[240,360],"front":[240,360],"frontGpu":0}]};
+const $=s=>document.querySelector(s)
+const rubles=new Intl.NumberFormat('ru-RU')
+const money=n=>rubles.format(n)+' ₽'
+function setText(el,text){
+  if(el.textContent!==text)el.textContent=text
+}
+function evaluate(parts){
+ const entries=Object.entries(parts).map(([k,i])=>[k,catalog[k][i]])
+ const {cpu,board,ram,gpu,cooler,psu,case:box,drive2}=Object.fromEntries(entries)
+ const errors=[]
+ if(cpu.socket!==board.socket)errors.push('Для процессора нужна плата '+cpu.socket)
+ if(board.ram!==ram.ram)errors.push('Для платы нужна память '+board.ram)
+ if(cooler.capacity&&cooler.capacity<cpu.w)errors.push('Недостаточное охлаждение. Выберите от '+cpu.w+' Вт.')
+ let fit
+ if(box.formats){
+   if(!box.formats.includes(board.format))errors.push('Плата '+board.format+' не подходит. Корпус поддерживает '+box.formats.join(', ')+'.')
+   if(cooler.height>box.maxHeight)errors.push('Высота кулера '+cooler.height+' мм, в корпусе доступно '+box.maxHeight+' мм.')
+   fit={gpuLimit:box.maxGpu,mount:null}
+   if(cooler.radiator){
+     if(box.top.includes(cooler.radiator))fit.mount='сверху'
+     else if(box.front.includes(cooler.radiator))fit={gpuLimit:box.frontGpu,mount:'спереди'}
+     else errors.push('В корпусе нет крепления для СЖО '+cooler.radiator+' мм.')
+   }
+   if(gpu.length>fit.gpuLimit)errors.push('Длина видеокарты '+gpu.length+' мм, предел '+fit.gpuLimit+' мм.')
+ }
+ const disks=entries.filter(([,p])=>p.bus==='M.2').length
+ if(disks>board.m2)errors.push('Слотов M.2 на плате: '+board.m2+'. Выбрано дисков M.2: '+disks+'. Выберите SATA или другую плату.')
+ const load=cpu.w+gpu.w+(cooler.w||0)+80+(drive2?drive2.type==='HDD'?10:5:0)
+ const minimum=Math.ceil(load*1.25/50)*50
+ if(psu.power<minimum)errors.push('Выберите блок питания от '+minimum+' Вт')
+ return {errors,load,minimum,total:entries.reduce((s,[,p])=>s+p.price,0),fit}
+}
+async function api(path,data,method=data?'POST':'GET'){
+ if(path==='catalog')return models
+ if(path==='check')return evaluate(data.parts)
+ if(path==='options'){
+   const allowed={}
+   for(const k of Object.keys(data.parts)){
+     allowed[k]=catalog[k].map((p,i)=>i).filter(i=>!evaluate({...data.parts,[k]:i}).errors.length)
+   }
+   return allowed
+ }
+ const key='coretools.demo.v1'
+ let list=JSON.parse(localStorage.getItem(key)||'[]')
+ if(method==='GET')return list
+ const id=method==='POST'?Date.now():Number(path.split('/')[1])
+ if(method==='DELETE')list=list.filter(b=>b.id!==id)
+ else{
+   const name=data.name.trim()
+   if(!name||name.length>36)throw Error('Введите название до 36 символов')
+   if(list.some(b=>b.id!==id&&b.name===name))throw Error('Название уже занято')
+   const result=evaluate(data.parts)
+   if(result.errors.length)throw Error('Исправьте несовместимость')
+   list=[{id,name,parts:data.parts,total:result.total},...list.filter(b=>b.id!==id)]
+ }
+ localStorage.setItem(key,JSON.stringify(list))
+ return list[0]
+}
+function setupAccount(){return {identify:async()=>true,openAccount:()=>{}}}
+
+
+
+
+function sharing({catalog,keys,labels,ids,sum,open}){
+  const note=$('#shareNote'),field=$('#copyLink')
+  function link(idsCache){
+    return 'https://rpo-9-3.github.io/CoreTools/'+'#pc='+keys.map(k=>idsCache[k]??'').join('.')
+  }
+
+  function read(){
+    if(!location.hash.startsWith('#pc='))return
+    const values=location.hash.slice(4).split('.')
+    const parts={}
+    if(values.length!==keys.length||keys.some((k,i)=>{
+      const v=values[i]
+      if(k==='drive2'&&v==='')return false
+      if(!/^\d{1,4}$/.test(v)||!catalog[k][Number(v)])return true
+      parts[k]=Number(v)
+      return false
+    })){
+      note.textContent='Некорректная ссылка. Выбор оставлен без изменений.'
+      return
+    }
+    open(parts)
+  }
+  window.addEventListener('hashchange',read)
+  $('#share').disabled=$('#export').disabled=false
+  $('#share').onclick=async()=>{
+    const idsCache=ids()
+    const url=link(idsCache)
+    const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+    const hint=local?' Адрес локальный. Для друга скачайте TXT.':''
+    try{
+      await navigator.clipboard.writeText(url)
+      note.textContent='Ссылка скопирована.'+hint
+      field.hidden=true
+    }catch{
+      field.value=url
+      field.hidden=false
+      field.select()
+      note.textContent='Скопируйте выделенную ссылку.'+hint
+    }
+  }
+  $('#export').onclick=()=>{
+    const idsCache=ids()
+    const lines=Object.entries(idsCache).map(([k,i])=>{
+      const item=catalog[k][i]
+      return (labels[k]||'Второй накопитель')+' — '+item.name+' · '+money(item.price)
+    })
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob(['\uFEFFCoreTools\n\n'+lines.join('\n')+'\n\nИтого по каталогу: '+money(sum(idsCache))+'\n'+$('#status').textContent+'\n'+link(idsCache)],{type:'text/plain;charset=utf-8'}))
+    a.download='CoreTools.txt'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+  }
+  read()
+}
+
+
+
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const counters=new WeakMap()
+const presetButtons=[...document.querySelectorAll('#presets button')]
+function setPowerLevel(total,preset){
+  const card=$('.top')
+  const level=['start','balance','gaming','max'][preset]??(total<100000?'start':total<170000?'balance':total<230000?'gaming':'max')
+  if(card.dataset.level!==level)card.dataset.level=level
+}
+function stopCounter(el){
+  const state=counters.get(el)
+  if(state?.frame!=null){
+    cancelAnimationFrame(state.frame)
+    state.frame=null
+  }
+}
+function countTo(el,target,format,duration=300){
+  const previous=counters.get(el)
+  stopCounter(el)
+  if(previous?.value===target)return
+  const start=previous?.value??target
+  const state={value:start}
+  counters.set(el,state)
+  const begin=performance.now()
+  function draw(now){
+    const t=reducedMotion.matches||start===target?1:Math.max(0,Math.min(1,(now-begin)/duration))
+    if(counters.get(el)!==state)return
+    const value=Math.round(target+(start-target)*(1-t)**3)
+    if(value!==state.value||!previous){
+      state.value=value
+      setText(el,format(value))
+    }
+    state.frame=t<1&&value!==target?requestAnimationFrame(draw):null
+  }
+  draw(begin)
+}
+function updatePower(load,power){
+  const bar=$('#powerBar')
+  const ratio=load/power
+  const label=load+' из '+power+' Вт · '+Math.round(ratio*100)+'%'
+  if(bar.title===label)return
+  bar.style.setProperty('--usage',Math.min(1,ratio))
+  bar.setAttribute('aria-valuenow',Math.min(100,ratio*100).toFixed(1))
+  bar.setAttribute('aria-valuetext',label)
+  bar.title=label
+}
+
+
+function partIcon(key){
+  function fan(x,y,r){
+    return '<g transform="translate('+x+' '+y+') scale('+r/10+')"><circle r="10"/><circle r="2"/>'+
+      Array.from({length:6},(_,i)=>'<path transform="rotate('+60*i+')" d="M1 -2 Q7 -4 5 -8"/>').join('')+'</g>'
+  }
+  const shapes={
+    cpu:'<rect x="7" y="7" width="22" height="22" rx="3"/><rect x="11" y="11" width="14" height="14" rx="2"/>'+
+      [0,90,180,270].map(a=>'<path transform="rotate('+a+' 18 18)" d="M10 4v3m4 -3v3m4 -3v3m4 -3v3m4 -3v3"/>').join(''),
+    cooler:'<rect x="4" y="4" width="28" height="28" rx="4"/>'+fan(18,18,11)+'<path d="M8 8h.2M28 8h.2M8 28h.2M28 28h.2"/>',
+    liquid:'<rect x="2" y="3" width="17" height="30" rx="2"/>'+fan(10.5,11,6)+fan(10.5,25,6)+'<path d="M19 6h5q5 0 5 5v4M19 10h4q2 0 2 3v3"/><circle cx="27" cy="22" r="7"/><path d="M27 18q-5 7 0 7t0-7Z"/>',
+    case:'<rect x="7" y="2" width="22" height="32" rx="3"/><path d="M11 6h9m5 0h.1"/>'+fan(18,14,5.6)+fan(18,26,5.6),
+    board:'<rect x="5" y="3" width="26" height="30" rx="2"/><path d="M9 7h10v10H9zM23 7v12m4 -12v12M9 22h10M9 26h10M9 29h5m8 -6h5v6h-5z"/>',
+    ram:'<g transform="rotate(-40 18 18)"><rect x="2" y="11" width="32" height="14" rx="1"/><path d="M6 14h5v5H6zM15 14h5v5h-5zM24 14h5v5h-5zM3 22h30M8 22v3m4 -3v3m7 -3v3m4 -3v3m4 -3v3"/></g>',
+    gpu:'<path d="M2 6h3v24m0 -21h27q2 0 2 2v13q0 2 -2 2H5m5 0v3h13v-3"/>'+fan(13,17.5,6.1)+fan(26.5,17.5,6.1),
+    ssd:'<rect x="7" y="3" width="22" height="30" rx="3"/><path d="M11 8h14v11H11zM11 23h7m-6 10v-5h12v5m-9 -5v4m3 -4v4m3 -4v4"/><circle cx="24" cy="23" r=".8"/>',
+    psu:'<rect x="3" y="5" width="30" height="26" rx="2"/>'+fan(15,18,10)+'<path d="M28 10v6m0 4v1m0 3v1"/>'
+  }
+  return '<svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+shapes[key]+'</svg>'
+}
+
+
+const modal=$('dialog')
+function storeRows(item){
+  const q=encodeURIComponent(item.name.replaceAll(' · ',' '))
+  const stores=[
+    {name:'DNS',url:item.source,price:item.estimated||item.type==='HDD'?null:item.price,direct:true},
+    {name:'Ситилинк',url:'https://www.citilink.ru/search/?text='+q},
+    {name:'М.Видео',url:'https://www.mvideo.ru/product-list-page?q='+q},
+    {name:'Ozon',url:'https://www.ozon.ru/search/?text='+q}
+  ]
+  return stores.map(store=>({...store,...item.offers?.[store.name]}))
+    .sort((a,b)=>(a.price??Infinity)-(b.price??Infinity))
+}
+
+function openStores(item){
+  const box=$('#modal')
+  const stores=storeRows(item)
+  const prices=stores.filter(s=>s.price>0)
+  const rated=stores.filter(s=>s.rating&&s.reviews)
+  const count=rated.reduce((n,s)=>n+s.reviews,0)
+  box.innerHTML='<h2>Где купить</h2><p></p><div id="reviews"></div><div id="shops"></div><small></small>'
+  box.querySelector('p').textContent=item.name
+  if(count){
+    const average=rated.reduce((n,s)=>n+s.rating*s.reviews,0)/count
+    $('#reviews').textContent='★ '+average.toFixed(1)+'  ·  Отзывов: '+count+'  ·  '+rated.map(s=>s.name).join(' и ')
+    $('#reviews').title='Средняя оценка с учётом числа отзывов'
+  }
+  for(const s of stores){
+    const link=document.createElement('a')
+    link.href=s.url
+    link.target='_blank'
+    link.rel='noopener noreferrer'
+    const title=document.createElement('div')
+    title.textContent=s.name
+    if(s.rating){
+      const rating=document.createElement('small')
+      rating.textContent=' ★ '+s.rating.toFixed(1)
+      rating.title='Отзывов: '+s.reviews
+      title.append(rating)
+    }
+    const action=document.createElement('span')
+    action.textContent=(s.price?money(s.price):(s.direct||s.rating)?'К товару':'Найти модель')+' ↗'
+    if(prices.length>1&&s.price===prices[0].price&&s.price<prices.at(-1).price){
+      link.className='best'
+      const tag=document.createElement('small')
+      tag.textContent='Лучшая цена'
+      action.append(tag)
+    }
+    link.append(title,action)
+    $('#shops').append(link)
+  }
+  box.lastElementChild.textContent=item.estimated?'Ориентировочная цена — '+money(item.price)+'. Уточните цену и наличие в магазине. Проверьте крепление и габариты корпуса.':(prices.length>1?'Цены из открытых карточек и сборок за 2026 год, без доставки. ':'Цена из магазина «'+prices[0].name+'». ')+
+    'Уточните цену и наличие в своём городе.'
+  modal.showModal()
+}
+
+
+function getRating(catalog,p){
+  const c=catalog.cpu[p.cpu].score,g=catalog.gpu[p.gpu].score,m=catalog.ram[p.ram].gb
+  return [Math.round((c*.3+g*.7)*(m<16?.75:1)),c,g,Math.min(m/32*100,100)]
+}
+function setupComparison({catalog,keys,labels,ids,presets,sum,checkParts,driveName,show,identify}){
+  const rating=p=>getRating(catalog,p)
+  const modal=$('dialog')
+  $('#close').onclick=()=>modal.close()
+  $('#perf').onclick=()=>{
+    if(!catalog)return
+    const values=rating(ids())
+    $('#modal').innerHTML='<h2>Производительность</h2><p>Условная оценка из 100 баллов</p>'+
+      ['Игровой индекс','Процессор','Видеокарта','Объём памяти'].map((title,i)=>
+      '<div class="meter">'+title+'<b>'+values[i]+'</b><progress max="100" value="'+values[i]+'"></progress></div>').join('')+
+      '<small>Индекс складывается из 70% оценки видеокарты и 30% оценки процессора. При памяти меньше 16 ГБ снимается 25%. За 100 приняты RTX 5080, Ryzen 7 7800X3D и 32 ГБ памяти. Баллы моделей назначены вручную для учебного сравнения. Они не показывают реальные FPS.</small>'
+    modal.showModal()
+  }
+  $('#compare').onclick=async()=>{
+    if(!catalog)return
+    show(false)
+    $('#editor').hidden=true
+    $('#main').className=''
+    $('#duel').hidden=false
+    $('#compare').className='active'
+    const box=$('#versus')
+    box.textContent='Загрузка…'
+    try{
+      const options=[{name:'Текущая',parts:ids()},...presets,...(await identify()?await api('builds'):[])]
+      box.innerHTML='<div class="pair"><b>Параметр</b><select aria-label="Первая сборка"></select><select aria-label="Вторая сборка"></select></div><div id="rows"></div>'
+      const menus=[...box.querySelectorAll('select')]
+      menus.forEach((s,i)=>{
+        options.forEach((o,j)=>s.add(new Option((j>presets.length?'Моя · ':'')+o.name,j)))
+        s.value=i?presets.length:0
+        s.onchange=draw
+      })
+      let token=0
+      async function draw(){
+        const n=++token
+        const [a,b]=menus.map(s=>options[+s.value].parts)
+        const rows=box.querySelector('#rows')
+        rows.replaceChildren()
+        function line(title,x,y){
+          const row=document.createElement('div')
+          row.className='pair'+(x===y?' same':'')
+          for(const v of [title,x,y]){
+            const cell=document.createElement('span')
+            cell.textContent=v
+            row.append(cell)
+          }
+          rows.append(row)
+        }
+        const d=sum(b)-sum(a)
+        line('Стоимость',money(sum(a)),money(sum(b)))
+        line('Разница','Базовая цена',d===0?'Без разницы':(d>0?'+ ':'− ')+money(Math.abs(d)))
+        line('Игровой индекс',rating(a)[0]+' / 100',rating(b)[0]+' / 100')
+        for(const k of keys){
+          if(k==='drive2'&&a[k]==null&&b[k]==null)continue
+          const detail=i=>{if(i==null)return ['cooler','case'].includes(k)?catalog[k][0].name:'Нет';const p=catalog[k][i];return [catalog[k]===catalog.ssd?driveName(p):p.name,p.format,p.length&&p.length+' мм',p.height&&p.height+' мм',p.radiator&&p.radiator+' мм',p.capacity&&'до '+p.capacity+' Вт',p.ram,p.power&&p.power+' Вт',money(p.price)].filter(Boolean).join(' · ')}
+          line(labels[k]||"Второй накопитель",detail(a[k]),detail(b[k]))
+        }
+        try{
+          const results=await Promise.all([a,b].map(checkParts))
+          if(n!==token)return
+          line('Потребление',...results.map(r=>r.load+' Вт'))
+          line('Рекомендуемый БП',...results.map(r=>r.minimum+' Вт'))
+          line('Место для видеокарты',...results.map(r=>r.fit?'До '+r.fit.gpuLimit+' мм':'Неизвестно'))
+          if(results.some(r=>r.fit?.mount))
+            line('Крепление СЖО',...results.map(r=>r.fit?.mount||'—'))
+          const builds=[a,b]
+          line('Совместимость',...results.map((r,i)=>{
+            if(r.errors.length)return r.errors.join('. ')
+            if(!r.fit)return 'Проверьте свой корпус'
+            return builds[i].cooler?'Совместимо':'Проверьте своё охлаждение'
+          }))
+        }catch(e){if(n===token)line('Проверка',e.message,e.message)}
+      }
+      draw()
+    }catch(e){box.textContent=e.message}
+  }
+  
+}
+
+function assess({catalog,parts,result,allowed,presets,sum,apply}){
+  const tips=$('#tips')
+  if(result.errors.length||!parts.case||!parts.cooler){
+    $('#basis').textContent=result.errors.length?'Сначала устраните несовместимость.':'Для оценки выберите корпус и охлаждение с известной ценой.'
+    return
+  }
+  const index=p=>getRating(catalog,p)[0]
+  const best=Math.max(...presets.map(({parts:p})=>index(p)/sum(p)))
+  const score=Math.min(10,10*index(parts)/result.total/best)
+  $('#score').textContent=score.toFixed(1).replace('.',',')+' / 10'
+  $('#basis').textContent=money(Math.round(result.total/index(parts)))+' за балл игрового индекса'
+  if(!allowed){tips.textContent='Не удалось проверить замены.';return}
+  const rules={
+    cpu:(a,b)=>b.score>=a.score,
+    gpu:(a,b)=>b.score>=a.score,
+    ram:(a,b)=>b.gb>=a.gb,
+    board:(a,b)=>b.m2>=a.m2,
+    cooler:(_,b)=>b.capacity>0,
+    case:(_,b)=>!!b.formats,
+    psu:(a,b)=>b.power>=a.power
+  }
+  const reasons={cpu:'Индекс процессора не ниже',gpu:'Игровой индекс не ниже',ram:'Объём памяти не меньше',board:'Не меньше слотов M.2, проверьте порты',cooler:'Хватает теплоотвода по расчёту',case:'Детали помещаются по каталогу',psu:'Мощность не ниже, проверьте разъёмы'}
+  const choices=[]
+  for(const [k,accept] of Object.entries(rules)){
+    const a=catalog[k][parts[k]]
+    const i=allowed[k].filter(i=>accept(a,catalog[k][i])).sort((i,j)=>catalog[k][i].price-catalog[k][j].price)[0]
+    const b=catalog[k][i]
+    if(b&&a.price>b.price)choices.push({k,i,b,saved:a.price-b.price})
+  }
+  if(!choices.length)tips.textContent='Более дешёвых замен по выбранным критериям не найдено.'
+  else tips.textContent='Можно сэкономить'
+  for(const {k,i,b,saved} of choices.sort((a,b)=>b.saved-a.saved).slice(0,2)){
+    const btn=document.createElement('button'),title=document.createElement('strong')
+    title.textContent='Заменить · −'+money(saved)
+    btn.append(title,b.name+' · '+reasons[k])
+    btn.onclick=()=>apply(k,i)
+    tips.append(btn)
+  }
+}
+
+
+
+function setupBuilds({identify,openAccount,show,restore,refresh,ids}){
+  let editing=null
+  const form=$('#editor form'),input=form.querySelector('input'),submit=form.querySelector('button')
+  const box=$('#saved article')
+  let saving=false
+  function reset(){
+    editing=null
+    input.value=''
+    submit.textContent='Сохранить сборку'
+    $('#cancelEdit').hidden=true
+  }
+  $('#cancelEdit').onclick=()=>{reset();input.focus()}
+  form.onsubmit=async e=>{
+    e.preventDefault()
+    if(submit.disabled||saving)return
+    saving=true
+    const name=input.value.trim(),parts=ids(),id=editing
+    try{
+      if(!await identify())return openAccount('save')
+      if(!name){
+        $('#msg').textContent='Введите название сборки'
+        return input.focus()
+      }
+      const result=await api(id?'builds/'+id:'builds',{name,parts},id?'PUT':'POST')
+      if(editing===id&&input.value.trim()===name){
+        reset()
+        $('#msg').textContent=(id?'Изменения сохранены':'Сохранено в «Мои сборки»')+' · '+result.name
+      }
+    }catch(error){$('#msg').textContent=error.message}
+    finally{saving=false}
+  }
+  const dialog=$('#manage')
+  async function manage(item,action){
+    const deleting=action==='Удалить'
+    const field=$('#newName')
+    field.hidden=deleting
+    field.required=!deleting
+    field.value=action==='Копировать'?item.name.slice(0,27)+' (копия)':item.name
+    $('#manageTitle').textContent=action+' сборку'+(deleting?'?':'')
+    $('#manageHint').textContent=deleting?'«'+item.name+'» будет удалена без возможности восстановления.':item.name
+    $('#confirmAction').textContent=action
+    $('#confirmAction').classList.toggle('danger',deleting)
+    $('#manageError').textContent=''
+    $('#manage form').onsubmit=async e=>{
+      e.preventDefault()
+      const copy=action==='Копировать'
+      const path=copy?'builds':'builds/'+item.id
+      try{
+        await api(path,deleting?null:{name:field.value,parts:item.parts},deleting?'DELETE':copy?'POST':'PUT')
+        if(!copy&&editing===item.id)reset()
+        dialog.close()
+        await list()
+      }catch(err){$('#manageError').textContent=err.message}
+    }
+    dialog.showModal()
+    if(!deleting)field.select()
+  }
+  $('#cancelAction').onclick=()=>dialog.close()
+  async function list(){
+    if(!await identify())return openAccount('list')
+    show(true)
+    box.textContent='Загрузка…'
+    try{
+      const items=await api('builds')
+      box.textContent=items.length?'':'Пока нет сохранённых сборок'
+      for(const item of items){
+        const row=document.createElement('div')
+        row.className='row savedRow'
+        row.innerHTML='<span></span><b></b><div class="actions"></div>'
+        row.firstChild.textContent=item.name
+        row.children[1].textContent=money(item.total)
+        for(const label of ['Открыть','Переименовать','Копировать','Удалить']){
+          const button=document.createElement('button')
+          button.textContent=label
+          button.onclick=()=>{
+            if(label!=='Открыть')return manage(item,label)
+            restore(item.parts)
+            editing=item.id
+            input.value=item.name
+            submit.textContent='Сохранить изменения'
+            $('#cancelEdit').hidden=false
+            show(false)
+            refresh()
+          }
+          row.lastChild.append(button)
+        }
+        box.append(row)
+      }
+    }catch(err){box.textContent=err.message}
+  }
+  $('#list').onclick=list
+  return reset
+}
+
+
+
+
+
+
+
+
+
+
+
+
+const labels={cpu:'Процессор',cooler:'Охлаждение ЦП',board:'Материнская плата',ram:'Оперативная память',gpu:'Видеокарта',ssd:'Накопитель',psu:'Блок питания',case:'Корпус'}
+let catalog, revision=0
+const ids=()=>Object.fromEntries(keys.filter(k=>k!=='drive2'||!$('#drive2').closest('.row').hidden).map(k=>[k,+$('#'+k).value]))
+function toggleDrive(enabled){
+  $('#drive2').closest('.row').hidden=!enabled
+  $('#quantity').textContent=enabled?'2':'1'
+  $('#extra').disabled=enabled
+  $('#minus').disabled=!enabled
+}
+function restore(parts){
+  toggleDrive(parts.drive2!=null)
+  for(const k of keys){
+    const field=$('#'+k), value=String(parts[k]??0)
+    if(field.value!==value)field.value=value
+  }
+}
+function driveName(p){return (p.type||'SSD')+' · '+p.name}
+const checks=new Map()
+function checkParts(parts){
+  const key=keys.map(k=>parts[k]).join(',')
+  if(!checks.has(key)){
+    if(checks.size>=30)checks.delete(checks.keys().next().value)
+    const request=api('check',{parts}).catch(err=>{checks.delete(key);throw err})
+    checks.set(key,request)
+    setTimeout(()=>{if(checks.get(key)===request)checks.delete(key)},15000)
+  }
+  return checks.get(key)
+}
+async function refresh(){
+  const rev=++revision, parts=ids()
+  stopCounter($('#total'))
+  stopCounter($('#load'))
+  const preset=presets.findIndex(p=>keys.every(k=>parts[k]===p.parts[k]))
+  presetButtons.forEach((btn,i)=>{
+    const pressed=String(i===preset)
+    if(btn.getAttribute('aria-pressed')!==pressed)btn.setAttribute('aria-pressed',pressed)
+  })
+  $('form button').disabled=true
+  setText($('#msg'),'')
+  const board=catalog.board[parts.board]
+  const used=[parts.ssd,parts.drive2].filter(i=>catalog.ssd[i]?.bus==='M.2').length
+  setText($('#slots'),board.m2?'M.2: '+used+' / '+board.m2:'На плате нет слотов M.2')
+
+  $('#slots').classList.toggle('overLimit',used>board.m2)
+  for(const k in parts) updateRow(k,parts[k])
+  setText($('#caseInfo'),'')
+  for(const id of ['#shareNote','#basis','#tips'])setText($(id),'')
+  $('#copyLink').hidden=true
+  setText($('#score'),'—')
+  options=api('options',{parts}).catch(()=>null)
+  filterChoices(parts,rev)
+  const status=$('#status')
+  try{
+    const r=await checkParts(parts)
+    if(rev!==revision)return
+    const box=catalog.case[parts.case]
+    const fit=r.fit
+    const details=fit?[
+      box.formats.join(' / '),
+      'Видеокарта до '+fit.gpuLimit+' мм',
+      'Кулер до '+box.maxHeight+' мм',
+      fit.mount?'СЖО '+fit.mount:box.front.length?'СЖО '+box.front.join(' / ')+' мм':'Без СЖО 240 / 360 мм'
+    ].join(' · '):'Размеры своего корпуса проверьте вручную'
+    setText($('#caseInfo'),details)
+    setPowerLevel(r.total,preset)
+    countTo($('#total'),r.total,money,350)
+
+    countTo($('#load'),r.load,n=>n+' Вт')
+    updatePower(r.load,catalog.psu[parts.psu].power)
+    setText($('#minimum'),r.minimum+' Вт')
+    status.classList.toggle('bad',!!r.errors.length)
+    setText(status,r.errors.join('\n')||(!fit?'Проверьте размеры своего корпуса':!parts.cooler?'Проверьте размеры своего охлаждения':'✓  Компоненты совместимы'))
+    $('form button').disabled=!!r.errors.length
+    const allowed=await options
+    if(rev===revision)assess({catalog,parts,result:r,allowed,presets,sum,apply(k,i){
+      $('#'+k).value=i
+      refresh()
+    }})
+  }catch(e){
+    if(rev!==revision)return
+    for(const el of [$('#total'),$('#load'),$('#minimum')]){
+      stopCounter(el)
+      counters.delete(el)
+      el.textContent='—'
+    }
+    updatePower(0,1)
+    $('#powerBar').setAttribute('aria-valuetext','Нет данных')
+    $('#powerBar').title='Нет данных'
+    $('#status').className='bad'
+    $('#status').textContent=e.message
+  }
+}
+async function init(){
+  catalog=await api('catalog')
+  catalog.drive2=catalog.ssd
+  filter.disabled=false
+  for(const key of keys){
+    const title=key==='drive2'?'Второй накопитель':labels[key]
+    const row=document.createElement('div')
+    row.className='row'
+    row.innerHTML='<span class="icon">'+partIcon(key==='drive2'?'ssd':key)+'</span><label>'+title+'<select id="'+key+'"></select></label><b id="price-'+key+'"></b>'
+    const source=document.createElement('button')
+    source.className='shops'
+    source.title='Где купить'
+    source.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.4 12a2 2 0 0 0 2 1.6H19M6 6h16l-2.2 7H7"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>'
+    source.setAttribute('aria-haspopup','dialog')
+    source.onclick=()=>openStores(catalog[key][$('#'+key).value])
+    row.append(source)
+    $('#parts').append(row)
+    if(key==='cooler'||key==='case'){
+      const note=document.createElement('small')
+      note.id=key==='case'?'caseInfo':'coolingInfo'
+      row.querySelector('label').append(note)
+    }
+    if(key==='drive2'){
+      const bar=document.createElement('div')
+      bar.className='driveBar'
+      bar.innerHTML='<div class="step"><button id="extra" aria-label="Добавить диск">+</button><output id="quantity" aria-live="polite"></output><button id="minus" aria-label="Убрать второй диск">−</button></div><span id="slots"></span>'
+      $('#parts').append(bar)
+      toggleDrive(false)
+      $('#minus').onclick=$('#extra').onclick=()=>{
+        if(row.hidden){
+          const primary=$('#ssd').value
+          const board=catalog.board[$('#board').value]
+          $('#drive2').value=$('#compatible').checked&&board.m2===1&&catalog.ssd[primary].bus==='M.2'?0:primary
+        }
+        toggleDrive(row.hidden)
+        refresh()
+        if(!row.hidden)$('#drive2').focus();else $('#extra').focus()
+      }
+    }
+    catalog[key].forEach((p,i)=>{
+      const spec=key==='cooler'?(p.height?[p.height+' мм']:[]):[p.format,p.length&&p.length+' мм',p.socket,p.ram,(p.power||p.w)?(p.power||p.w)+' Вт':''].filter(Boolean)
+      const prefix=key==='cooler'&&p.capacity?(p.radiator?'СЖО '+p.radiator+' мм':'Кулер')+' · ':key==='board'?(p.m2?p.m2+'× M.2':'Без M.2')+' · ':''
+      const option=new Option(prefix+[catalog[key]===catalog.ssd?driveName(p):p.name,...spec].join(' · '),i)
+      $('#'+key).add(option)
+    })
+  }
+  
+  restore(presets[1].parts)
+  $('#parts').onchange=refresh
+  refresh()
+  sharing({catalog,keys,labels,ids,sum,open(parts){
+    resetEditing()
+    show(false)
+    restore(parts)
+    refresh()
+  }})
+}
+function show(list){
+  $('#duel').hidden=true; $('#compare').className=''; $('#editor').hidden=list
+  $('#saved').hidden=!list
+  $('#main').className=list?'':'active'
+  $('#list').className=list?'active':''
+}
+$('#main').onclick=()=>show(false)
+const keys=Object.keys(labels).flatMap(k=>k==='ssd'?[k,'drive2']:[k])
+const presets=[[4,1,7,0,7,0,0,1],[0,2,0,0,0,0,0,2],[1,2,1,2,4,1,1,3],[3,4,5,4,2,2,3,4]].map((values,i)=>({
+ name:['Старт','Баланс','Гейминг','Максимум'][i],parts:Object.fromEntries(Object.keys(labels).map((k,j)=>[k,values[j]]))}))
+function updateRow(k,i){
+  const item=catalog[k][i], price=$('#price-'+k)
+  if(price.dataset.index===String(i))return
+  const previous=price.dataset.index
+  price.dataset.index=i
+  price.textContent=(item.estimated?'≈ ':'')+money(item.price)
+  if(k==='case')price.nextElementSibling.hidden=!item.formats
+  if(k==='cooler'){
+    const row=price.closest('.row')
+    row.querySelector('.icon').innerHTML=partIcon(item.radiator?'liquid':'cooler')
+    price.nextElementSibling.hidden=!item.capacity
+    setText($('#coolingInfo'),item.capacity
+      ? 'Отвод тепла до '+item.capacity+' Вт · Потребление ≈ '+item.w+' Вт'
+      : 'Проверьте крепление и теплоотвод своего кулера')
+  }
+
+  price.nextElementSibling.setAttribute('aria-label','Где купить '+item.name)
+  const select=$('#'+k)
+  const changed=previous===undefined?select.options:[select.options[previous],select.options[i]]
+  for(const opt of changed){
+    const part=catalog[k][+opt.value]
+    if(!opt.dataset.title)opt.dataset.title=opt.text.split(' — ')[0]
+    setText(opt,opt.dataset.title+(opt.selected?'':' — '+(part.estimated?'≈ ':'')+money(part.price)))
+  }
+}
+function setTheme(value){
+  document.documentElement.dataset.theme=value
+  $('#theme').textContent=value==='dark'?'☀ Светлая':'☾ Тёмная'
+  const icon=$('.brand svg').cloneNode(true)
+  icon.setAttribute('color',value==='dark'?'#BFD8E3':'#00638E')
+  icon.setAttribute('width','32')
+  icon.setAttribute('height','32')
+  $('#favicon').href='data:image/svg+xml,'+encodeURIComponent(icon.outerHTML)
+  localStorage.setItem('coretools.theme',value)
+}
+setTheme(localStorage.getItem('coretools.theme')||'dark')
+$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')
+presetButtons.forEach((btn,i)=>btn.onclick=()=>{
+  if(!catalog)return
+  restore(presets[i].parts)
+  resetEditing()
+  refresh()
+})
+const sum=parts=>keys.reduce((s,k)=>s+(catalog[k][parts[k]]?.price??0),0)
+let options
+const filter=$('#compatible')
+async function filterChoices(parts,rev){
+  const hint=$('#filterHint')
+  const active=filter.checked
+  if(!active&&!filter.dataset.applied)return
+  try{
+    const allowed=active?await options:null
+    if(active&&!allowed)throw Error('Не удалось проверить замены')
+    if(rev!==revision||filter.checked!==active)return
+    filter.dataset.applied=active?'yes':''
+    for(const key of keys){
+      const select=$('#'+key)
+      for(const option of select.options){
+        const exclude=!!allowed&&!!allowed[key]&&!allowed[key].includes(+option.value)
+        option.hidden=exclude&&!option.selected
+        option.disabled=exclude
+      }
+    }
+    setText(hint,active?'Показаны подходящие замены и текущий выбор. Для смены платформы выключите фильтр.':'')
+  }catch(e){
+    if(rev!==revision)return
+    filter.checked=false
+    await filterChoices(parts,rev)
+    hint.textContent=e.message
+  }
+}
+filter.onchange=()=>filterChoices(ids(),revision)
+const {identify,openAccount}=setupAccount(()=>{resetEditing();show(false)})
+const resetEditing=setupBuilds({identify,openAccount,show,restore,refresh,ids})
+init().then(()=>setupComparison({catalog,keys,labels,ids,presets,sum,checkParts,driveName,show,identify}))
+  .catch(e=>$('#status').textContent=e.message)
+
+
+</script>
+</html>
