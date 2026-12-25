@@ -4,7 +4,7 @@ const counters=new WeakMap()
 const presetButtons=[...document.querySelectorAll('#presets button')]
 function setPowerLevel(total,preset){
   const card=$('.top')
-  const level=['start','balance','balance','max'][preset]??(total<100000?'start':total<170000?'balance':'max')
+  const level=['start','balance','gaming','max'][preset]??(total<100000?'start':total<170000?'balance':total<230000?'gaming':'max')
   if(card.dataset.level!==level)card.dataset.level=level
 }
 function stopCounter(el){

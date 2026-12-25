@@ -7,8 +7,11 @@
   --slow:6s; --medium:2.5s; --fast:.8s;
   --ring:inset 0 0 0 1px var(--accent);
   --balance-bg:linear-gradient(115deg,#000 -20%,#004a6b 48%,var(--azure) 83%,#8cb9cc 140%);
-  --max-bg:linear-gradient(115deg,#050e20 0%,#003665 51%,#0066a1 100%);
-  --max-edge:inset 0 2px 0 #72efff,inset 0 8px 18px -9px #30dfff;
+  --max-bg:linear-gradient(125deg,#4804bd,#790ade 52%,#a00cb9);
+  --max-edge:inset 0 2px 0 #f3acff,inset 0 9px 22px -10px #ff69fe;
+  --violet-halo:radial-gradient(ellipse,#f4a6ff99,transparent 70%);
+  --gaming-bg:linear-gradient(115deg,#050e20 0%,#003665 51%,#0066a1 100%);
+  --gaming-edge:inset 0 2px 0 #72efff,inset 0 8px 18px -9px #30dfff;
   --fan-halo:radial-gradient(ellipse,#68cdff59,transparent 70%);
   --neon-halo:radial-gradient(ellipse,#30f1ff88,transparent 69%);
 }
@@ -155,21 +158,27 @@ h3{font-size:17px;margin:0 0 10px}
 @keyframes saveShine{to{transform:translateX(100%)}}
 .top{position:relative;isolation:isolate;color:var(--white);background:#141c23;
   font-size:12px;letter-spacing:1px;--period:var(--slow);--outline:#91a9b5}
-.top::before,.top::after{
+.top::before,.top::after,.maxAura{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
   opacity:0;transition:opacity var(--fade) ease
 }
 .top::before{background:var(--fan-halo) right 9px center/115px 100% no-repeat,var(--balance-bg)}
-.top::after{background:var(--neon-halo) right 9px center/115px 100% no-repeat,var(--max-bg);box-shadow:var(--max-edge)}
+.top::after{background:var(--neon-halo) right 9px center/115px 100% no-repeat,var(--gaming-bg);box-shadow:var(--gaming-edge)}
 .top[data-level="balance"]{--period:var(--medium);--outline:#cbf1ff}
-.top[data-level="max"]{--period:var(--fast);--outline:#9ffaff}
-.top[data-level="balance"]::before,.top[data-level="max"]::after{opacity:1}
+.top[data-level="gaming"]{--period:1.35s;--outline:#9ffaff}
+.maxAura{
+  background:var(--violet-halo) right 9px center/115px 100% no-repeat,
+    radial-gradient(circle at 88% 18%,#df94ff55,#e5baff1c 47%,transparent 47.4%),var(--max-bg);
+  box-shadow:var(--max-edge)
+}
+.top[data-level="max"]{--period:var(--fast);--outline:#fce4ff}
+.top[data-level="balance"]::before,.top[data-level="gaming"]::after,.top[data-level="max"] .maxAura{opacity:1}
 .top svg{color:var(--outline);transform-origin:center}
 .top[data-level="max"] svg{animation:boost var(--pulse) ease-out}
 #total{position:relative}
 .top[data-level="max"] #total::after{
   content:"";position:absolute;inset:-8px 30% -8px -12px;
-  background:var(--neon-halo);opacity:0;animation:priceGlow var(--pulse) ease-out
+  background:var(--violet-halo);opacity:0;animation:priceGlow var(--pulse) ease-out
 }
 .fan{transform-box:fill-box;transform-origin:center;animation:spin var(--period) linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
