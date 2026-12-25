@@ -8,10 +8,11 @@
   --ring:inset 0 0 0 1px var(--accent);
   --balance-bg:linear-gradient(115deg,#000 -20%,#004a6b 48%,var(--azure) 83%,#8cb9cc 140%);
   --max-bg:linear-gradient(125deg,#4804bd,#790ade 52%,#a00cb9);
-  --max-edge:inset 0 2px 0 #f3acff,inset 0 9px 22px -10px #ff69fe;
+  --max-light:#f3acff; --gaming-light:#72efff;
+  --max-edge:inset 0 2px 0 var(--max-light),inset 0 9px 22px -10px #ff69fe;
   --violet-halo:radial-gradient(ellipse,#f4a6ff99,transparent 70%);
   --gaming-bg:linear-gradient(115deg,#050e20 0%,#003665 51%,#0066a1 100%);
-  --gaming-edge:inset 0 2px 0 #72efff,inset 0 8px 18px -9px #30dfff;
+  --gaming-edge:inset 0 2px 0 var(--gaming-light),inset 0 8px 18px -9px #30dfff;
   --fan-halo:radial-gradient(ellipse,#68cdff59,transparent 70%);
   --neon-halo:radial-gradient(ellipse,#30f1ff88,transparent 69%);
 }
@@ -89,7 +90,18 @@ h3{font-size:17px;margin:0 0 10px}
 #presets{display:grid;gap:10px;margin-bottom:16px;grid-template-columns:repeat(4,1fr)}
 #presets button{position:relative;background:var(--panel);border:1px solid var(--line);font-size:16px;font-weight:650;text-align:left;padding:13px 16px;height:100%}
 #presets small{display:block;font-weight:400;margin-top:3px}
-#presets button[aria-pressed=true]{background:var(--tile);border-color:var(--accent)}
+#presets button:nth-child(1){--glow:#91a9b5}
+#presets button:nth-child(2){--glow:#339ad2}
+#presets button:nth-child(3){--glow:#00baf5;--rim:var(--gaming-light)}
+#presets button:nth-child(4){--glow:#af38ff;--rim:var(--max-light)}
+#presets button[aria-pressed=true]{
+  background:color-mix(in srgb,var(--glow) 11%,var(--panel));
+  border-color:var(--glow);
+  box-shadow:0 0 10px color-mix(in srgb,var(--glow) 52%,transparent),
+    inset 0 0 14px color-mix(in srgb,var(--glow) 22%,transparent)
+}
+[data-theme=dark] #presets button[aria-pressed=true]{border-color:var(--rim,var(--glow))}
+#presets button[aria-pressed=true]::before{color:var(--glow)}
 #presets button[aria-pressed=true]:before{content:'✓ ';float:right}
 .shops{color:var(--accent);padding:8px;min-width:40px;min-height:40px;line-height:0}
 #editor>h3{margin-top:24px}
@@ -145,7 +157,7 @@ h3{font-size:17px;margin:0 0 10px}
   content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
   box-shadow:var(--ring);opacity:0;transition:opacity var(--quick) ease
 }
-#presets button::after{background:radial-gradient(ellipse at 30% 100%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 78%)}
+#presets button::after{background:radial-gradient(ellipse at 30% 100%,color-mix(in srgb,var(--glow) 15%,transparent),transparent 78%)}
 #presets button:is(:hover,:focus-visible)::after,#parts .row:is(:hover,:focus-within) .icon::after{opacity:1}
 #parts .row:is(:hover,:focus-within) .icon svg{transform:scale(1.06)}
 #total,#load,#minimum{font-variant-numeric:tabular-nums}
