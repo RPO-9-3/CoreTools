@@ -7,6 +7,7 @@ const run=(cmd,...args)=>execFileSync(bin+'/'+cmd+'.exe',args,{stdio:'inherit'})
 
 async function main(){
   if(process.env.DATABASE_URL)return
+  process.chdir(require('node:path').join(__dirname,'..'))
   fs.mkdirSync('data',{recursive:true})
   const file='data/connection.json'
   const dir='data/pg'

@@ -1,15 +1,15 @@
 const http=require('node:http')
 const fs=require('node:fs')
 
-process.chdir(__dirname)
+const frontend=require('node:path').join(__dirname,'..','frontend')
 
-const db=require('./backend/database')
-const auth=require('./backend/auth')
+const db=require('./database')
+const auth=require('./auth')
 const catalog=require('./catalog.json')
 
 const port=Number(process.env.CORE_PORT||8765)
 const pages=new Map([['/','index.html'],['/style.css','style.css']])
-for(const f of fs.readdirSync('frontend/js')){
+for(const f of fs.readdirSync(frontend+'/js')){
   if(f.endsWith('.js'))pages.set('/js/'+f,'js/'+f)
 }
 async function handle(req,res){
@@ -31,7 +31,7 @@ async function handle(req,res){
       const file=pages.get(path)
       const mime=file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html'
       res.setHeader('Content-Type',mime+'; charset=utf-8')
-      return res.end(fs.readFileSync('frontend/'+file))
+      return res.end(fs.readFileSync(frontend+'/'+file))
     }
     if(path==='/api/me')return send(200,{user:user?.login??null})
     if(path==='/api/catalog')return send(200,catalog)
