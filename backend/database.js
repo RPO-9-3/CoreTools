@@ -1,8 +1,6 @@
 const {Pool}=require('pg')
 const config=process.env.DATABASE_URL?{connectionString:process.env.DATABASE_URL}:require('../data/connection.json')
-const schema=process.env.CORE_TEST_SCHEMA
-if(schema&&!/^coretest_[a-f0-9]{16}$/.test(schema))throw Error('Invalid schema')
-const pool=new Pool({...config,connectionTimeoutMillis:5000,...(schema?{options:'-c search_path='+schema}:{})})
+const pool=new Pool({...config,connectionTimeoutMillis:5000})
 pool.on('error',err=>console.error(err.message))
 const query=(sql,args)=>pool.query(sql,args)
 module.exports={

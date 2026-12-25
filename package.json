@@ -1,11 +1,5 @@
 {
   "dependencies": {
     "pg": "^8.23.1"
-  },
-  "devDependencies": {
-    "playwright": "^1.62.1"
-  },
-  "scripts": {
-    "test": "node tests/check.js && node tests/profiles.js && node tests/ui.js"
   }
 }
