@@ -1,6 +1,7 @@
 const crypto=require('node:crypto')
 const db=require('./database')
 const sessions=new Map()
+const secure=process.env.RENDER_EXTERNAL_HOSTNAME?'; Secure':''
 const ttl=86400000
 function derive(password,salt){
   return new Promise((resolve,reject)=>crypto.scrypt(password,salt,64,(err,key)=>err?reject(err):resolve(key)))
@@ -18,7 +19,7 @@ setInterval(()=>{
 async function handle(path,data,token,res,send){
   if(path==='/api/logout'){
     sessions.delete(token)
-    res.setHeader('Set-Cookie','pcb_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0')
+    res.setHeader('Set-Cookie','pcb_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0'+secure)
     return send(200,{user:null})
   }
   if(path==='/api/register'||path==='/api/login'){
@@ -40,7 +41,7 @@ async function handle(path,data,token,res,send){
     sessions.delete(token)
     const id=crypto.randomBytes(32).toString('hex')
     sessions.set(id,{user:{id:existing.id,login},until:Date.now()+ttl})
-    res.setHeader('Set-Cookie','pcb_session='+id+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400')
+    res.setHeader('Set-Cookie','pcb_session='+id+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400'+secure)
     return send(200,{user:login})
   }
 }

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: coretools-rpo93
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: coretools-db
+          property: connectionString
+databases:
+  - name: coretools-db
+    databaseName: coretools
+    user: coretools
+    region: frankfurt
+    plan: free
+    ipAllowList: []

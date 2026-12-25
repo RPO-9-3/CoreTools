@@ -7,7 +7,9 @@ const db=require('./database')
 const auth=require('./auth')
 const catalog=require('./catalog.json')
 
-const port=Number(process.env.CORE_PORT||8765)
+const publicHost=process.env.RENDER_EXTERNAL_HOSTNAME
+const port=Number(process.env.PORT||process.env.CORE_PORT||8765)
+const hosts=publicHost?[publicHost]:['127.0.0.1:'+port,'localhost:'+port]
 const pages=new Map([['/','index.html'],['/style.css','style.css']])
 for(const f of fs.readdirSync(frontend+'/js')){
   if(f.endsWith('.js'))pages.set('/js/'+f,'js/'+f)
@@ -19,8 +21,15 @@ async function handle(req,res){
   }
   res.setHeader('Cache-Control','no-store')
   const path=req.url, method=req.method
-  if(!['127.0.0.1:'+port,'localhost:'+port].includes(req.headers.host))return send(403,{error:'Неверный адрес'})
-  if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)return send(403,{error:'Неверный источник'})
+  if(path==='/healthz'&&method==='GET'){
+    try{
+      const response=await fetch('http://127.0.0.1:8766/health',{signal:AbortSignal.timeout(2000)})
+      if(response.ok&&await db.ready())return send(200,{status:'ok'})
+    }catch{}
+    return send(503,{status:'unavailable'})
+  }
+  if(!hosts.includes(req.headers.host))return send(403,{error:'Неверный адрес'})
+  if(req.headers.origin&&req.headers.origin!==(publicHost?'https://':'http://')+req.headers.host)return send(403,{error:'Неверный источник'})
   const {token,user}=auth.session(req)
   const match=path.match(/^\/api\/builds\/([1-9]\d*)$/)
   const id=match?Number(match[1]):null
@@ -86,4 +95,4 @@ const server=http.createServer((req,res)=>handle(req,res).catch(err=>{
   res.writeHead(500,{'Content-Type':'application/json'})
   res.end(JSON.stringify({error:'Ошибка сервера'}))
 }))
-db.init().then(()=>server.listen(port,'127.0.0.1',()=>console.log('CoreTools http://127.0.0.1:'+port))).catch(err=>{console.error(err.message);process.exitCode=1})
+db.init().then(()=>server.listen(port,publicHost?'0.0.0.0':'127.0.0.1',()=>console.log('CoreTools port '+port))).catch(err=>{console.error(err.message);process.exit(1)})

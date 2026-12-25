@@ -4,6 +4,7 @@ const pool=new Pool({...config,connectionTimeoutMillis:5000})
 pool.on('error',err=>console.error(err.message))
 const query=(sql,args)=>pool.query(sql,args)
 module.exports={
+  ready:async()=> (await query('SELECT 1')).rowCount===1,
   init:()=>query(`
     CREATE TABLE IF NOT EXISTS users(
       id serial PRIMARY KEY, login text UNIQUE NOT NULL, salt text NOT NULL, hash text NOT NULL

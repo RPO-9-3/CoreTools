@@ -1,0 +1,10 @@
+**
+!backend/
+!backend/Checker/
+!backend/Checker/*.cs
+!backend/Checker/*.csproj
+!backend/*.js
+!backend/*.json
+!backend/start-cloud.sh
+!frontend/
+!frontend/**
