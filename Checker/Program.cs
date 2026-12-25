@@ -120,11 +120,3 @@ record Estimate(int Total, int Load, int Minimum, List<string> Errors,
 record Part(int Price, string? Socket, string? Ram, int W, int Power, string? Type, int M2, string? Bus, int Capacity,
     string? Format, string[]? Formats, double Length, int Height, int Radiator,
     int MaxGpu, int MaxHeight, int[]? Top, int[]? Front, int FrontGpu);
-
-
-
-
-
-
-
-

@@ -113,6 +113,7 @@
       }
     }
   ],
+
   "board": [
     {
       "name": "GIGABYTE B550M DS3H R2",
@@ -276,6 +277,7 @@
       "format": "Micro-ATX"
     }
   ],
+
   "ram": [
     {
       "name": "ADATA XPG GAMMIX D35 16 ГБ · 3200",
@@ -342,6 +344,7 @@
       "gb": 32
     }
   ],
+
   "gpu": [
     {
       "name": "MSI GeForce RTX 5060 VENTUS 2X OC",
@@ -438,6 +441,7 @@
       "length": 191
     }
   ],
+
   "ssd": [
     {
       "name": "512 ГБ 2.5\" SATA ADATA SU650",
@@ -625,6 +629,7 @@
       "source": "https://www.dns-shop.ru/product/ceda4f734d19ed20/2-tb-zestkij-disk-seagate-barracuda-st2000dm005/"
     }
   ],
+
   "psu": [
     {
       "name": "DEEPCOOL PF500",
@@ -697,6 +702,7 @@
       "power": 850
     }
   ],
+
   "cooler": [
     {
       "name": "Своё охлаждение",
@@ -740,6 +746,7 @@
       "estimated": true
     }
   ],
+
   "case": [
     {
       "name": "Свой корпус",

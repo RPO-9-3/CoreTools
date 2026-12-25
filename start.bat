@@ -10,6 +10,7 @@ start "CoreTools Node" node server.js
 timeout /t 2 /nobreak >nul
 start "" http://127.0.0.1:8765
 exit /b
+
 :missing
-echo Check Node.js 24+ , PostgreSQL 19 and .NET 10 SDK.
+echo Check Node.js 24+, PostgreSQL 19 and .NET 10 SDK.
 pause

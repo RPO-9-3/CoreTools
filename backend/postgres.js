@@ -1,8 +1,10 @@
 const fs=require('node:fs')
 const {execFileSync}=require('node:child_process')
 const {Client}=require('pg')
+
 const bin=process.env.PG_BIN||'C:/Program Files/PostgreSQL/19/bin'
 const run=(cmd,...args)=>execFileSync(bin+'/'+cmd+'.exe',args,{stdio:'inherit'})
+
 async function main(){
   if(process.env.DATABASE_URL)return
   fs.mkdirSync('data',{recursive:true})

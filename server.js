@@ -1,9 +1,12 @@
 const http=require('node:http')
 const fs=require('node:fs')
+
 process.chdir(__dirname)
+
 const db=require('./backend/database')
 const auth=require('./backend/auth')
 const catalog=require('./catalog.json')
+
 const port=Number(process.env.CORE_PORT||8765)
 const pages=new Map([['/','index.html'],['/style.css','style.css']])
 for(const f of fs.readdirSync('frontend/js')){

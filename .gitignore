@@ -1,9 +1,9 @@
 data/
 accounts.json
 builds.json
+
 Checker/bin/
 Checker/obj/
-
 
 node_modules/
 .env
